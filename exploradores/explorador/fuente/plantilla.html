@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Tema del sitio (igual que el Explorador del Rímac): data-theme de la página del sitio, o prefers-color-scheme */
+(function () {
+  var doc = document.documentElement;
+  function sitio() { try { var t = window.top; return (t !== window && t.document) ? t : null; } catch (e) { return null; } }
+  if (window.self !== window.top) doc.classList.add("incrustada");
+  function tema() {
+    var s = sitio(), a = s && s.document.documentElement.getAttribute("data-theme");
+    if (a === "dark" || a === "light") return a;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function aplicar() {
+    var t = tema();
+    if (doc.getAttribute("data-theme") === t) return;
+    doc.setAttribute("data-theme", t);
+    window.dispatchEvent(new Event("temacambio"));
+  }
+  aplicar();
+  var s = sitio();
+  if (s) new s.MutationObserver(aplicar).observe(s.document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", aplicar);
+})();
+/* Idioma: ?lang=en activa la versión en inglés; sin parámetro, todo queda en español */
+const EN = new URLSearchParams(location.search).get("lang") === "en";
+if (EN) document.documentElement.lang = "en";
+</script>
+<style>body { margin: 0 } img { max-width: 100% } [hidden] { display: none !important }</style>
+<title>Ríos del Marañón y el Huallaga</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Disposición tipo app Shiny: barra superior, panel lateral de controles y pestañas de salida */
+:root {
+  --bg: #f5f4f0; --surf: #ffffff; --ink: #132019; --ink6: #56615a; --line: #d9d7cf; --grid: #e6e4dd;
+  --signal: #0f8a5f; --senamhi: #006c66; --v2: #0075d2; --v3: #8d1767; --pisco: #c66b00; --igp: #757d74;
+  --agua: #628fbc; --alerta: #af2b25; --ok: #0f8a5f; --warn: #b07800;
+  --libre: #0075d2; --existente: #af6533; --arcilla: #d9a07c; --corte: #c66b00; --def: #af2b25; --aut: #8d1767; --inf: #757d74; --q95: #132019;
+  --nav: #0a3835; --nav-ink: #e9f5f3; --accent: #006f4c; --accent-ink: #ffffff; --map-land: #f5f4f0; --map-boundary: #969a92; --map-highlight: #0f8a5f; --map-label: #132019; --map-halo: #ffffff; --ub-fondo: #ffffff; --ub-borde: #e7e6e0;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #132019; --surf: #212c25; --ink: #f5f4f0; --ink6: #aab5ad; --line: #3a463e; --grid: #303b34;
+  --signal: #3fbf8f; --senamhi: #4fb8af; --v2: #4da3ff; --v3: #d65fae; --pisco: #f0963a; --igp: #a3aaa2;
+  --agua: #7fa8d4; --alerta: #ef6b62; --ok: #3fbf8f; --warn: #e0a83a; --libre: #4da3ff; --existente: #d98a55; --arcilla: #c89a7c; --corte: #f0963a; --def: #ef6b62; --aut: #d65fae; --inf: #a3aaa2; --q95: #e8ece9; --nav: #08231f; --nav-ink: #e9f5f3; --accent: #3de0a2; --accent-ink: #132019; --map-land: #212c25; --map-boundary: #56615a; --map-highlight: #3de0a2; --map-label: #f5f4f0; --map-halo: #132019; --ub-fondo: #132019; --ub-borde: #303b34; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #132019; --surf: #212c25; --ink: #f5f4f0; --ink6: #aab5ad; --line: #3a463e; --grid: #303b34;
+  --signal: #3fbf8f; --senamhi: #4fb8af; --v2: #4da3ff; --v3: #d65fae; --pisco: #f0963a; --igp: #a3aaa2;
+  --agua: #7fa8d4; --alerta: #ef6b62; --ok: #3fbf8f; --warn: #e0a83a; --libre: #4da3ff; --existente: #d98a55; --arcilla: #c89a7c; --corte: #f0963a; --def: #ef6b62; --aut: #d65fae; --inf: #a3aaa2; --q95: #e8ece9; --nav: #08231f; --nav-ink: #e9f5f3; --accent: #3de0a2; --accent-ink: #132019; --map-land: #212c25; --map-boundary: #56615a; --map-highlight: #3de0a2; --map-label: #f5f4f0; --map-halo: #132019; --ub-fondo: #132019; --ub-borde: #303b34; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5 }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1320px; margin: 0 auto }
+header.nav { background: var(--nav); color: var(--nav-ink) }
+header.nav .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding-block: 14px }
+header.nav .marca { font-weight: 700; letter-spacing: .04em; font-size: 13px; text-transform: uppercase; opacity: .85 }
+header.nav h1 { font-size: 19px; font-weight: 600; margin: 0; text-wrap: balance }
+header.nav .tag { font-family: var(--mono); font-size: 12px; opacity: .75; margin-left: auto }
+.cifras { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-block: 14px 4px }
+.cifra b { font-family: var(--mono); font-size: 22px; font-weight: 600; color: var(--senamhi); font-variant-numeric: tabular-nums }
+.cifra span { color: var(--ink6); font-size: 13px; margin-left: 6px }
+.app { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 18px; padding-block: 14px 32px }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr) } }
+aside.panel { background: var(--surf); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 18px; align-self: start; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px) }
+@media (max-width: 860px) { aside.panel { position: static } }
+.ctl label.t, .ctl .t { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink6); margin-bottom: 6px }
+.ctl select { width: 100%; font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink) }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden }
+.seg input { position: absolute; opacity: 0; pointer-events: none }
+.seg label { flex: 1; text-align: center; padding: 7px 4px; cursor: pointer; font-size: 13.5px; border-right: 1px solid var(--line); user-select: none }
+.seg label:last-of-type { border-right: 0 }
+.seg input:checked + label { background: var(--accent); color: var(--accent-ink); font-weight: 600 }
+.seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -2px }
+.chk { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; cursor: pointer }
+.chk input { margin-top: 3px; accent-color: var(--accent) }
+.ayuda { font-size: 12.5px; color: var(--ink6); margin: 6px 0 0 }
+.panel .pie { font-size: 12px; color: var(--ink6); border-top: 1px solid var(--line); padding-top: 12px }
+main { min-width: 0 }
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto }
+.tabs button { font: inherit; font-size: 14px; background: none; border: 0; border-bottom: 2px solid transparent; padding: 9px 14px; color: var(--ink6); cursor: pointer; white-space: nowrap }
+.tabs button:hover { color: var(--accent) }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600 }
+.tabs button:focus-visible { outline: 2px solid var(--accent) }
+.vista { background: var(--surf); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 6px 6px; padding: 18px; display: flex; flex-direction: column; gap: 16px; transition: opacity .18s }
+.vista.recalc { opacity: .45 }
+@media (prefers-reduced-motion: reduce) { .vista { transition: none } }
+h2 { font-size: 17px; font-weight: 600; margin: 0; text-wrap: balance }
+.lead { color: var(--ink6); margin: 0; max-width: 68ch }
+.fila { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px }
+@media (max-width: 1050px) { .fila { grid-template-columns: minmax(0, 1fr) } }
+.mapa-caja { position: relative }
+canvas#mapa { width: 100%; display: block; cursor: crosshair; border-radius: 4px }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: 12px; padding: 5px 8px; border-radius: 4px; white-space: nowrap; transform: translate(12px, -110%) }
+.ley { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink6); max-width: 360px }
+.ley .barra { height: 10px; border-radius: 2px }
+.ley .ticks { display: flex; justify-content: space-between; font-family: var(--mono); font-variant-numeric: tabular-nums }
+.simb { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink6) }
+.simb i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px }
+.kpi { border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px }
+.kpi .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink6) }
+.kpi .v { font-family: var(--mono); font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums }
+.pill { align-self: flex-start; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor }
+.pill.ok { color: var(--ok) } .pill.warn { color: var(--warn) } .pill.bad { color: var(--alerta) }
+.nota { font-size: 13px; color: var(--ink6); border-left: 3px solid var(--warn); padding-left: 10px; margin: 0 }
+svg text { fill: var(--ink6); font-family: var(--mono); font-size: 11px }
+svg .eje { stroke: var(--grid) }
+.tabla-caja { overflow-x: auto }
+table { border-collapse: collapse; font-size: 13px; width: 100%; min-width: 720px }
+th, td { padding: 7px 8px; text-align: center; font-variant-numeric: tabular-nums }
+th { font-weight: 600; font-size: 12px; color: var(--ink6); border-bottom: 1px solid var(--line) }
+th.g { border-bottom: 0; text-transform: uppercase; letter-spacing: .05em; font-size: 11px }
+td { font-family: var(--mono); border-bottom: 1px solid var(--surf) }
+td.n { font-family: var(--sans); text-align: left; white-space: nowrap; color: var(--ink) }
+tr.sel td.n { font-weight: 700 }
+tr.sel td.n::before { content: "▸ "; color: var(--senamhi) }
+tbody tr { cursor: pointer }
+.col-sel { box-shadow: inset 0 0 0 2px var(--ink) }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px }
+.card { border: 1px solid var(--line); border-radius: 5px; padding: 12px 14px; font-size: 13.5px }
+.card b { display: block; margin-bottom: 4px }
+.fuentes { font-size: 12.5px; color: var(--ink6); display: flex; flex-direction: column; gap: 6px; margin: 0; padding-left: 18px }
+footer { color: var(--ink6); font-size: 12px; padding-block: 0 28px }
+[hidden] { display: none !important }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px }
+.barra-mw { display: inline-block; height: 9px; background: var(--def); border-radius: 1px; min-width: 2px }
+.tip.izq { transform: translate(calc(-100% - 12px), -110%) }
+td.n { white-space: normal; min-width: 160px }
+.mapa-fila { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start }
+@media (max-width: 760px) { .mapa-fila { grid-template-columns: minmax(0, 1fr) } }
+.mapa-caja canvas { cursor: default }
+.leyenda { display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: var(--ink) }
+.leyenda .t { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink6); margin-top: 8px }
+.leyenda .t:first-child { margin-top: 0 }
+.leyenda span { display: flex; align-items: center; gap: 9px }
+.leyenda i { flex: none; display: inline-block }
+.leyenda .ln { width: 24px; height: 3px; border-radius: 2px }
+.leyenda .tri { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 11px solid var(--ink); margin-inline: 6px }
+.leyenda .cir { width: 14px; height: 14px; border-radius: 50%; border: 2px solid; margin-inline: 5px }
+.leyenda .cua { width: 10px; height: 10px; border: 2px solid var(--q95); background: var(--surf); margin-inline: 7px }
+/* mapa de ubicación del Perú (Natural Earth, dominio público); misma especificación en los cuatro casos */
+.ubic { width: 90px; height: auto; pointer-events: none; flex: none; overflow: visible; z-index: 2; padding: 5px; box-sizing: border-box; background: var(--ub-fondo); border: 1px solid var(--ub-borde); border-radius: 4px }
+.ubic .pais { fill: var(--map-land); stroke: var(--map-boundary); stroke-width: 1px; vector-effect: non-scaling-stroke }
+.ubic .rec { fill: none; stroke: var(--map-highlight); stroke-width: 1.75px; vector-effect: non-scaling-stroke }
+.mapa-fila .leyenda { align-self: stretch }
+.leyenda .ubic { margin-top: auto; align-self: flex-end }
+@media (max-width: 520px) { .ubic, .mapa-caja .ubic { display: none !important } }
+/* dentro del sitio (iframe) la franja del título sobra: la página ya lo muestra */
+.incrustada header.nav { display: none }
+</style>
+
+<header class="nav"><div class="wrap">
+  <span class="marca">M&amp;T · Caso 4</span>
+  <h1>Caudal y conectividad en el Marañón y el Huallaga</h1>
+  <span class="tag">1982–2025 · 56 derechos de generación</span>
+</div></header>
+
+<div class="wrap">
+  <div class="cifras" id="cifras"></div>
+  <div class="app">
+    <aside class="panel" aria-label="Controles">
+      <div class="ctl">
+        <span class="t">Escenario de barreras</span>
+        <div class="seg" role="radiogroup">
+          <input type="radio" name="esc" id="e1" value="0"><label for="e1">E1</label>
+          <input type="radio" name="esc" id="e2" value="1" checked><label for="e2">E2</label>
+          <input type="radio" name="esc" id="e3" value="2"><label for="e3">E3</label>
+        </div>
+        <p class="ayuda" id="esc-ayuda"></p>
+      </div>
+      <div class="ctl">
+        <label class="t" for="tramo">Tramo de caudal</label>
+        <select id="tramo"></select>
+      </div>
+      <div class="ctl">
+        <span class="t">Derechos en la tabla</span>
+        <div class="seg" role="radiogroup">
+          <input type="radio" name="fil" id="f-def" value="def" checked><label for="f-def">Definitivas</label>
+          <input type="radio" name="fil" id="f-tod" value="todos"><label for="f-tod">Todos</label>
+        </div>
+      </div>
+      <div class="ctl">
+        <span class="t">Peces en el índice DCI</span>
+        <div class="seg" role="radiogroup">
+          <input type="radio" name="pez" id="p-pot" value="dci_potamodromo" checked><label for="p-pot">Potamódromos</label>
+          <input type="radio" name="pez" id="p-dia" value="dci_diadromo"><label for="p-dia">Diádromos</label>
+        </div>
+        <p class="ayuda">Potamódromos: migran dentro de la red, como el boquichico. Diádromos: necesitan llegar a la salida de la cuenca.</p>
+      </div>
+      <div class="pie">Datos: PISCO-ARNOVIC (CC BY), MINEM (ODC-By), GDW (CC BY), atlas de ríos libres (CC BY), HydroSHEDS y ANA. Un derecho de generación no es una presa construida.</div>
+    </aside>
+
+    <main>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-v="mapa">Mapa</button>
+        <button role="tab" aria-selected="false" data-v="cau">Caudal</button>
+        <button role="tab" aria-selected="false" data-v="der">Derechos</button>
+        <button role="tab" aria-selected="false" data-v="dci">Conectividad</button>
+        <button role="tab" aria-selected="false" data-v="met">Método y fuentes</button>
+      </div>
+
+      <section class="vista" id="v-mapa" role="tabpanel">
+        <h2 id="mapa-tit"></h2>
+        <p class="lead" id="mapa-lead"></p>
+        <div class="mapa-fila">
+          <div class="mapa-caja"><canvas id="mapa" aria-label="Mapa de la red de ríos del Marañón y el Huallaga"></canvas><div class="tip" id="tip" hidden></div></div>
+          <div class="leyenda">
+            <span class="t">Ríos con caudal medio de 5 m³/s o más</span>
+            <span><i class="ln" style="background:var(--libre)"></i>Conectado con la salida de la cuenca</span>
+            <span><i class="ln" style="background:var(--existente)"></i>Aislado por presas existentes</span>
+            <span id="ley-esc"><i class="ln" style="background:var(--def)"></i>Aislado si se construyen los derechos del escenario</span>
+            <span class="t">Barreras</span>
+            <span><i class="tri"></i>Presa existente (GDW)</span>
+            <span><i class="cir" style="border-color:var(--def);background:#fff"></i>Derecho que cuenta como barrera en el escenario</span>
+            <span><i class="cir" style="border-color:var(--arcilla)"></i>Otros derechos de generación</span>
+            <span><i class="cua"></i>Punto de caudal (clic para verlo)</span>
+            <span class="t">Límites</span>
+            <span><i class="ln" style="background:var(--ink6);height:1px"></i>Ámbito ANA del Marañón; en guiones, el Huallaga</span>
+            <p class="ayuda">El tamaño del círculo sigue la potencia en MW. El eje de cada derecho es aproximado. Pasa el cursor sobre un punto para ver su nombre.</p>
+            <svg class="ubic" viewBox="0 0 100 146.56" role="img" aria-label="Ubicación del ámbito en el Perú"><title>Ubicación del ámbito en el Perú</title><path class="pais" d="M89.9,33.6L89.8,34.1L89.2,34.4L88.6,34.0L87.7,34.1L86.4,32.9L83.3,33.1L81.9,34.5L75.0,35.7L71.0,38.0L68.3,40.2L66.8,40.7L66.1,44.8L64.0,48.5L64.8,50.5L64.8,51.4L64.0,52.2L61.9,53.2L59.9,55.0L59.5,56.4L60.2,58.2L58.3,58.8L58.3,59.8L58.0,60.2L60.2,62.0L59.8,63.2L60.8,64.3L61.6,66.5L63.0,67.6L63.5,69.0L66.1,71.7L66.1,72.7L64.2,75.0L67.4,75.0L70.8,75.8L71.3,76.2L71.7,77.9L72.4,78.5L72.4,79.8L79.8,79.5L85.3,75.2L84.9,76.1L85.1,77.4L84.6,78.3L84.5,87.8L85.4,87.3L86.5,88.2L87.3,88.3L89.9,87.2L92.9,87.4L100.0,99.8L99.4,100.6L99.4,101.3L97.7,102.8L97.6,107.7L96.9,109.2L98.5,113.1L97.5,113.9L97.4,114.8L95.7,116.5L95.3,117.7L94.7,118.1L94.6,119.5L96.1,121.7L94.2,124.9L95.8,129.0L96.5,129.6L98.2,129.9L98.8,130.5L97.3,131.6L97.3,132.9L95.9,133.9L94.0,136.5L92.6,137.4L92.4,137.8L93.4,138.9L93.5,139.8L92.1,141.0L90.8,141.4L91.2,143.7L90.2,145.4L88.2,146.4L86.3,146.6L79.0,141.3L78.5,139.2L77.5,138.1L72.9,135.8L70.1,133.5L67.5,132.7L62.7,130.2L60.1,129.4L56.8,127.1L55.0,126.5L49.3,123.1L45.9,119.0L42.7,116.8L40.8,113.6L39.9,112.8L39.8,111.4L39.2,110.7L40.1,110.2L40.7,107.9L40.4,106.7L38.2,103.6L35.6,98.5L33.1,96.2L32.5,93.1L31.8,92.0L29.3,90.1L28.5,86.4L24.9,80.5L22.9,74.7L21.1,71.5L20.3,68.7L18.4,65.4L15.5,62.4L13.6,58.1L10.6,53.9L9.7,52.9L4.1,50.0L1.5,48.2L1.4,46.7L1.9,46.2L2.7,46.6L3.2,46.4L3.6,44.8L3.1,43.5L1.3,41.0L1.8,39.9L0.0,37.1L0.8,33.6L4.3,29.5L8.0,26.8L8.4,27.1L9.1,30.7L8.2,31.7L7.1,31.5L6.7,31.8L6.7,33.0L7.8,33.4L6.8,35.1L7.5,35.4L9.5,34.1L12.2,35.5L13.4,35.3L14.4,36.0L14.5,37.1L15.9,39.1L18.2,39.5L19.1,38.6L19.2,37.4L21.0,36.2L21.2,35.4L21.0,34.3L23.1,29.9L23.6,26.9L24.1,26.9L24.6,27.6L25.1,27.4L24.9,26.5L27.5,23.5L36.8,20.2L41.5,16.7L45.6,11.9L46.9,7.1L47.3,7.4L48.1,7.3L48.0,4.4L45.1,0.6L47.4,0.8L48.3,0.0L49.0,0.1L50.5,1.2L51.7,1.3L52.0,2.1L53.1,2.6L54.7,4.3L55.3,6.5L56.0,7.4L57.6,7.9L59.1,9.2L60.6,9.7L61.8,11.3L62.0,13.2L64.3,14.3L64.9,16.3L64.7,17.9L66.4,18.8L68.9,18.5L70.7,19.1L72.1,18.9L73.9,18.3L75.8,16.9L78.6,18.4L80.2,18.2L82.0,17.3L88.9,21.0L89.0,21.7L83.8,29.9L85.4,30.6L86.9,30.2Z"/><rect class="rec" x="13.59" y="14.33" width="48.81" height="71.53"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="vista" id="v-cau" role="tabpanel" hidden>
+        <h2 id="cau-tit"></h2>
+        <p class="lead" id="cau-lead"></p>
+        <div class="kpis" id="kpis"></div>
+        <div id="regimen"></div>
+        <div class="simb">
+          <span><i style="background:var(--senamhi);opacity:.25"></i>Entre el 10 % y el 90 % de los días</span>
+          <span><i style="background:var(--senamhi);height:3px;vertical-align:3px"></i>Día típico (mediana)</span>
+          <span><i style="background:var(--q95);height:3px;vertical-align:3px"></i>Q95 del mes (lo supera 95 % de los días)</span>
+          <span><i style="background:var(--alerta);height:3px;vertical-align:3px"></i>15 % del caudal medio del mes</span>
+        </div>
+        <p class="ayuda">Caudal diario reconstruido con el modelo PISCO-ARNOVIC v1.1 de SENAMHI, no aforado. Los días que el control de calidad marca en revisión no entran a los cálculos.</p>
+      </section>
+
+      <section class="vista" id="v-der" role="tabpanel" hidden>
+        <h2 id="der-tit"></h2>
+        <p class="lead">Registro de derechos de generación hidroeléctrica del MINEM dentro de las unidades ANA del Marañón y el Huallaga. El eje es aproximado: la ficha del MINEM solo trae los vértices del polígono.</p>
+        <div class="tabla-caja"><table id="tabla"></table></div>
+      </section>
+
+      <section class="vista" id="v-dci" role="tabpanel" hidden>
+        <h2>Cuánta red queda conectada en cada escenario</h2>
+        <p class="lead">El índice DCI (Cote et al. 2009) va de 0 a 100: 100 es una red sin barreras. Mide la probabilidad de que un pez pueda ir de un punto a otro de la red sin cruzar una presa.</p>
+        <div id="dci"></div>
+        <div class="cards" id="dci-cards"></div>
+      </section>
+
+      <section class="vista" id="v-met" role="tabpanel" hidden>
+        <h2>Método y fuentes</h2>
+        <div class="cards">
+          <div class="card"><b>Caudal</b>Serie diaria 1982–2025 del modelo PISCO-ARNOVIC en el tramo más cercano a cada punto. Un día queda en revisión si su caudal cae a menos de la mitad de la relación habitual con el tramo de aguas abajo. 7Q10 con ajuste log-Pearson III.</div>
+          <div class="card"><b>Referencia del 15 %</b>Se compara con el Q95 de cada mes. El 15 % del caudal medio es la referencia del Anexo I (categoría I, DIA); para EIA-sd y EIA-d rige el Anexo II.</div>
+          <div class="card"><b>Barreras y DCI</b>Red HydroRIVERS de la cuenca, con los aportes de Ecuador. Presas GDW y ejes aproximados de los derechos, tratados como barreras impasables. E1: presas existentes; E2: más concesiones definitivas; E3: más todos los derechos en la red.</div>
+        </div>
+        <ul class="fuentes">
+          <li>PISCO-ARNOVIC v1.1, Llauca et al. 2023, SENAMHI. CC BY 4.0.</li>
+          <li>Ríos libres: Grill et al. 2019, Nature 569, 215–221, doi:10.1038/s41586-019-1111-9. CC BY 4.0. Sobre HydroRIVERS (HydroSHEDS).</li>
+          <li>MINEM: concesiones y autorizaciones de generación eléctrica. Open Data Commons Attribution License.</li>
+          <li>Global Dam Watch v1.0. CC BY 4.0.</li>
+          <li>ANA: unidades hidrográficas 498 (Marañón) y 4984 (Huallaga).</li>
+          <li>DCI: Cote et al. 2009, Landscape Ecology 24, 101–113, doi:10.1007/s10980-008-9283-y.</li>
+          <li>Contorno del Perú del mapa de ubicación: Natural Earth (dominio público).</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</div>
+<footer><div class="wrap">Elaboración: M&amp;T. Mapas &amp; Teledetección · Modelos &amp; Tendencias.</div></footer>
+
+<script type="application/json" id="datos">__DATOS__</script>
+<script>
+/* Diccionario es→en (terminología de web-i18n/es_en.json). Las claves se comparan con los espacios normalizados. */
+const I18N = {
+  "Ríos del Marañón y el Huallaga": "Marañón and Huallaga rivers",
+  "M&T · Caso 4": "M&T · Case 4",
+  "Caudal y conectividad en el Marañón y el Huallaga": "Flow and connectivity in the Marañón and the Huallaga",
+  "1982–2025 · 56 derechos de generación": "1982–2025 · 56 generation rights",
+  "Controles": "Controls",
+  "Escenario de barreras": "Barrier scenario",
+  "Tramo de caudal": "Flow reach",
+  "Derechos en la tabla": "Rights in the table",
+  "Definitivas": "Definitive",
+  "Todos": "All",
+  "Peces en el índice DCI": "Fish in the DCI",
+  "Potamódromos": "Potamodromous",
+  "Diádromos": "Diadromous",
+  "Potamódromos: migran dentro de la red, como el boquichico. Diádromos: necesitan llegar a la salida de la cuenca.": "Potamodromous fish migrate within the network, like the boquichico. Diadromous fish need to reach the basin outlet.",
+  "Datos: PISCO-ARNOVIC (CC BY), MINEM (ODC-By), GDW (CC BY), atlas de ríos libres (CC BY), HydroSHEDS y ANA. Un derecho de generación no es una presa construida.": "Data: PISCO-ARNOVIC (CC BY), MINEM (ODC-By), GDW (CC BY), free-flowing rivers atlas (CC BY), HydroSHEDS and ANA. A generation right is not a built dam.",
+  "Mapa": "Map",
+  "Caudal": "Flow",
+  "Derechos": "Rights",
+  "Conectividad": "Connectivity",
+  "Método y fuentes": "Method and sources",
+  "Mapa de la red de ríos del Marañón y el Huallaga": "Map of the Marañón and Huallaga river network",
+  "Ríos con caudal medio de 5 m³/s o más": "Rivers with mean flow of 5 m³/s or more",
+  "Conectado con la salida de la cuenca": "Connected to the basin outlet",
+  "Aislado por presas existentes": "Isolated by existing dams",
+  "Aislado si se construyen los derechos del escenario": "Isolated if the scenario's rights are built",
+  "Barreras": "Barriers",
+  "Presa existente (GDW)": "Existing dam (GDW)",
+  "Derecho que cuenta como barrera en el escenario": "Right that counts as a barrier in the scenario",
+  "Otros derechos de generación": "Other generation rights",
+  "Punto de caudal (clic para verlo)": "Flow point (click to view it)",
+  "Límites": "Boundaries",
+  "Ámbito ANA del Marañón; en guiones, el Huallaga": "ANA unit of the Marañón; dashed, the Huallaga",
+  "El tamaño del círculo sigue la potencia en MW. El eje de cada derecho es aproximado. Pasa el cursor sobre un punto para ver su nombre.": "Circle size follows capacity in MW. The dam axis of each right is approximate. Hover over a point to see its name.",
+  "Ubicación del ámbito en el Perú": "Location of the study area in Peru",
+  "Entre el 10 % y el 90 % de los días": "Between 10% and 90% of days",
+  "Día típico (mediana)": "Typical day (median)",
+  "Q95 del mes (lo supera 95 % de los días)": "Monthly Q95 (exceeded on 95% of days)",
+  "15 % del caudal medio del mes": "15% of the month's mean flow",
+  "Caudal diario reconstruido con el modelo PISCO-ARNOVIC v1.1 de SENAMHI, no aforado. Los días que el control de calidad marca en revisión no entran a los cálculos.": "Daily flow reconstructed with SENAMHI's PISCO-ARNOVIC v1.1 model; modelled flow, not gauged. Days flagged for review by quality control are excluded from the calculations.",
+  "Registro de derechos de generación hidroeléctrica del MINEM dentro de las unidades ANA del Marañón y el Huallaga. El eje es aproximado: la ficha del MINEM solo trae los vértices del polígono.": "MINEM register of hydropower generation rights within the ANA units of the Marañón and the Huallaga. The dam axis is approximate, because the MINEM record only provides the polygon vertices.",
+  "Cuánta red queda conectada en cada escenario": "How much of the network stays connected in each scenario",
+  "El índice DCI (Cote et al. 2009) va de 0 a 100: 100 es una red sin barreras. Mide la probabilidad de que un pez pueda ir de un punto a otro de la red sin cruzar una presa.": "The DCI (Cote et al. 2009) ranges from 0 to 100, where 100 is a network without barriers. It measures the probability that a fish can travel from one point of the network to another without crossing a dam.",
+  "Serie diaria 1982–2025 del modelo PISCO-ARNOVIC en el tramo más cercano a cada punto. Un día queda en revisión si su caudal cae a menos de la mitad de la relación habitual con el tramo de aguas abajo. 7Q10 con ajuste log-Pearson III.": "Daily 1982–2025 series from the PISCO-ARNOVIC model in the reach closest to each point. A day is flagged for review if its flow falls below half of its usual ratio to the downstream reach. 7Q10 with a log-Pearson III fit.",
+  "Referencia del 15 %": "15% reference",
+  "Se compara con el Q95 de cada mes. El 15 % del caudal medio es la referencia del Anexo I (categoría I, DIA); para EIA-sd y EIA-d rige el Anexo II.": "It is compared with each month's Q95. 15% of mean flow is the Annex I reference (category I, DIA); for EIA-sd and EIA-d, Annex II applies.",
+  "Barreras y DCI": "Barriers and DCI",
+  "Red HydroRIVERS de la cuenca, con los aportes de Ecuador. Presas GDW y ejes aproximados de los derechos, tratados como barreras impasables. E1: presas existentes; E2: más concesiones definitivas; E3: más todos los derechos en la red.": "HydroRIVERS network of the basin, including the inflows from Ecuador. GDW dams and approximate axes of the rights, treated as impassable barriers. E1: existing dams; E2: plus definitive concessions; E3: plus all rights on the network.",
+  "Ríos libres: Grill et al. 2019, Nature 569, 215–221, doi:10.1038/s41586-019-1111-9. CC BY 4.0. Sobre HydroRIVERS (HydroSHEDS).": "Free-flowing rivers: Grill et al. 2019, Nature 569, 215–221, doi:10.1038/s41586-019-1111-9. CC BY 4.0. Based on HydroRIVERS (HydroSHEDS).",
+  "MINEM: concesiones y autorizaciones de generación eléctrica. Open Data Commons Attribution License.": "MINEM: electricity generation concessions and authorisations. Open Data Commons Attribution License.",
+  "ANA: unidades hidrográficas 498 (Marañón) y 4984 (Huallaga).": "ANA: hydrographic units 498 (Marañón) and 4984 (Huallaga).",
+  "Contorno del Perú del mapa de ubicación: Natural Earth (dominio público).": "Outline of Peru in the location map: Natural Earth (public domain).",
+  "Elaboración: M&T. Mapas & Teledetección · Modelos & Tendencias.": "Prepared by: M&T.",
+  // escenarios, tipos y tramos (datos y JS)
+  "Presas existentes": "Existing dams",
+  "Más concesiones definitivas": "Plus definitive concessions",
+  "Más todos los derechos": "Plus all rights",
+  "Solo las presas que ya están en la base GDW, en Perú y Ecuador.": "Only the dams already in the GDW database, in Peru and Ecuador.",
+  "Presas existentes más las concesiones definitivas del MINEM que tocan la red.": "Existing dams plus the MINEM definitive concessions that touch the network.",
+  "Presas existentes más todos los derechos de generación que tocan la red.": "Existing dams plus all generation rights that touch the network.",
+  "Concesión definitiva": "Definitive concession",
+  "Autorización": "Authorisation",
+  "Informante": "Informant",
+  "Marañón · zona de CH Chadín 2": "Marañón · CH Chadín 2 area",
+  "Huallaga en Tingo María": "Huallaga at Tingo María",
+  "Marañón en la zona de CH Chadín 2": "Marañón in the CH Chadín 2 area",
+  "Río Huallaga": "Huallaga River",
+  "Río Marañón": "Marañón River",
+  "Caudal medio": "Mean flow",
+  "Q95 anual": "Annual Q95",
+  "Mes húmedo / mes seco": "Wet month / dry month",
+  "Mínimo de 7 días": "7-day minimum",
+  "Días en revisión": "Days under review",
+  "Mediana": "Median",
+  "15 % del caudal medio": "15% of mean flow",
+  "Régimen mensual de caudal": "Monthly flow regime",
+  "Derecho": "Right",
+  "Tipo": "Type",
+  "Peso en el total": "Share of the total",
+  "Cuenca": "Basin",
+  "En la red": "On the network",
+  "Caudal medio en el eje": "Mean flow at the axis",
+  "sí": "yes",
+  "Índice DCI por escenario": "DCI by scenario",
+  "Hoy": "Today",
+  "Si se construyen las concesiones definitivas": "If the definitive concessions are built",
+  "Los demás derechos": "The other rights",
+};
+const I18N_N = Object.fromEntries(Object.entries(I18N).map(([k, v]) => [k.replace(/\s+/g, " "), v]));
+const T = s => EN ? (I18N_N[String(s).replace(/\s+/g, " ")] ?? s) : s;
+if (EN) {
+  document.title = T(document.title);
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) {
+    if (n.parentNode.closest("script,style")) continue;
+    const s = n.nodeValue, k = s.trim();
+    if (!k) continue;
+    const v = I18N_N[k.replace(/\s+/g, " ")];
+    if (v != null) n.nodeValue = s.slice(0, s.indexOf(k)) + v + s.slice(s.indexOf(k) + k.length);
+  }
+  document.querySelectorAll("[aria-label],[title],[alt],[placeholder]").forEach(e => ["aria-label", "title", "alt", "placeholder"].forEach(a => { if (e.hasAttribute(a)) e.setAttribute(a, T(e.getAttribute(a))); }));
+  document.querySelectorAll("svg title").forEach(t => t.textContent = T(t.textContent));
+}
+(() => {
+const D = JSON.parse(document.getElementById("datos").textContent);
+const $ = s => document.querySelector(s);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const MESES = EN ? ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"] : ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+const MESN = EN ? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+  : ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const SD = EN ? "n/a" : "s/d";
+function fmt(v, d = 0, signo = false) {
+  if (v == null || !isFinite(v)) return SD;
+  const neg = v < 0, a = Math.abs(v).toFixed(d).split(".");
+  a[0] = a[0].replace(/\B(?=(\d{3})+(?!\d))/g, EN ? "," : "\u202f");
+  return (neg ? "\u2212" : signo && v > 0 ? "+" : "") + a.join(EN ? "." : ",");
+}
+const pl = (n, uno, varios) => +n === 1 ? uno : varios;  // singular cuando el conteo vale 1
+const ESC = [
+  ["E1", "Presas existentes", "Solo las presas que ya están en la base GDW, en Perú y Ecuador."],
+  ["E2", "Más concesiones definitivas", "Presas existentes más las concesiones definitivas del MINEM que tocan la red."],
+  ["E3", "Más todos los derechos", "Presas existentes más todos los derechos de generación que tocan la red."],
+].map(([c, n, a]) => [c, T(n), T(a)]);
+const TIPO = { "Concesion Definitiva": [T("Concesión definitiva"), "--def"], "Autorizacion": [T("Autorización"), "--aut"], "Informante": [T("Informante"), "--inf"] };
+const st = { esc: 1, tramo: Object.keys(D.tramos)[0], fil: "def", pez: "dci_potamodromo", vista: "mapa" };
+const dci = (cu, k) => D.dci.find(r => r.cuenca === cu && r.escenario.startsWith(ESC[k][0]));
+const esBarrera = (d, k) => d.red && (k === 2 || (k === 1 && d.def));
+
+function cifras() {
+  const c = D.concesiones, m1 = dci("Marañón", 0), mk = dci("Marañón", st.esc);
+  const nb = D.dci.filter(r => r.cuenca === "Marañón").length ? mk.barreras_en_red : 0;
+  $("#cifras").innerHTML = [
+    ["56", EN ? "generation rights in the study area" : "derechos de generación en el ámbito"],
+    [fmt(c.por_tipo["Concesion Definitiva"].mw) + " MW", EN ? "in 21 definitive concessions" : "en 21 concesiones definitivas"],
+    [fmt(nb), EN ? `${pl(nb, "barrier", "barriers")} on the network in ${ESC[st.esc][0]}` : `${pl(nb, "barrera", "barreras")} en la red en ${ESC[st.esc][0]}`],
+    [`${fmt(m1[st.pez])} → ${fmt(mk[st.pez])}`, EN ? `Marañón DCI, from E1 to ${ESC[st.esc][0]}` : `DCI del Marañón, de E1 a ${ESC[st.esc][0]}`],
+  ].map(([b, s]) => `<div class="cifra"><b>${b}</b><span>${s}</span></div>`).join("");
+  $("#esc-ayuda").textContent = ESC[st.esc][2];
+}
+
+// ---------- mapa ----------
+const cv = $("#mapa"), tip = $("#tip");
+let geo = null;
+const M = D.mapa, BASE = new Image();
+BASE.onload = () => st.vista === "mapa" && mapa();
+BASE.src = M.png;
+const COLE = { libre: "--libre", existente: "--existente", proyectos: "--def" };
+function mapa() {
+  const W = cv.clientWidth, k = W / M.ancho, H = Math.round(M.alto * k);
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px";
+  const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const oscuro = css("color-scheme") === "dark" || getComputedStyle(document.body).backgroundColor.match(/\d+/g).slice(0, 3).reduce((a, b) => a + +b, 0) < 200;
+  c.clearRect(0, 0, W, H);
+  if (BASE.complete && BASE.naturalWidth) { c.globalAlpha = oscuro ? 0.32 : 1; c.drawImage(BASE, 0, 0, W, H); c.globalAlpha = 1; }
+  c.lineJoin = "round"; c.lineCap = "round";
+  const trazo = (l) => { c.beginPath(); l.forEach(([x, y], n) => n ? c.lineTo(x * k, y * k) : c.moveTo(x * k, y * k)); c.stroke(); };
+  c.setLineDash([4, 3]); c.strokeStyle = css("--ink6"); c.lineWidth = 1; M.huallaga.flat().forEach(trazo); c.setLineDash([]);
+  const ancho = [0.6, 1.0, 1.6, 2.3, 3.1, 4.0].map(v => v * Math.max(0.8, W / 620));
+  ["libre", "existente", "proyectos"].forEach(estado => D.rios.forEach(r => {
+    if (r.e[st.esc] !== estado) return;
+    c.strokeStyle = css(COLE[estado]); c.lineWidth = ancho[r.gc]; r.l.forEach(trazo);
+  }));
+  const pts = [];
+  [...D.derechos].sort((a, b) => b.mw - a.mw).forEach(d => {
+    const x = d.xy[0] * k, y = d.xy[1] * k, bar = esBarrera(d, st.esc), r = (d.def ? 3.5 : 2.2) + Math.sqrt(Math.min(d.mw, 800)) * 0.42;
+    c.beginPath(); c.arc(x, y, r, 0, 7);
+    if (bar) { c.fillStyle = "#ffffff"; c.fill(); c.strokeStyle = css("--def"); c.lineWidth = 2; c.stroke(); }
+    else { c.globalAlpha = .75; c.strokeStyle = css("--arcilla"); c.lineWidth = 1.2; c.stroke(); c.globalAlpha = 1; }
+    pts.push({ x, y, r, txt: EN
+      ? `${d.n} · ${TIPO[d.tipo][0]} · ${fmt(d.mw, d.mw < 10 ? 1 : 0)} MW · ${d.red ? (bar ? "barrier in " + ESC[st.esc][0] : "does not count as a barrier in " + ESC[st.esc][0]) : "outside the large-river network"}`
+      : `${d.n} · ${TIPO[d.tipo][0]} · ${fmt(d.mw, d.mw < 10 ? 1 : 0)} MW · ${d.red ? (bar ? "barrera en " + ESC[st.esc][0] : "no cuenta como barrera en " + ESC[st.esc][0]) : "fuera de la red de ríos grandes"}` });
+  });
+  D.presas.filter(p => p.pais === "Peru").forEach(p => {
+    const x = p.xy[0] * k, y = p.xy[1] * k;
+    c.beginPath(); c.moveTo(x, y - 6.5); c.lineTo(x + 6, y + 4.5); c.lineTo(x - 6, y + 4.5); c.closePath();
+    c.fillStyle = "#132019"; c.fill(); c.strokeStyle = "#ffffff"; c.lineWidth = 1.2; c.stroke();
+    pts.push({ x, y, r: 6, txt: EN
+      ? `${p.n === "Sin nombre en GDW" ? "Dam unnamed in GDW" : "Dam " + p.n}${p.anio ? " · " + p.anio : ""}${p.alto ? " · " + p.alto + " m high" : ""} · ${p.pais}`
+      : `Presa ${p.n}${p.anio ? " · " + p.anio : ""}${p.alto ? " · " + p.alto + " m de alto" : ""} · ${p.pais === "Peru" ? "Perú" : p.pais}` });
+  });
+  const halo = (t, x, y, col, peso, tam, al = "left", it = false) => {
+    c.font = `${it ? "italic " : ""}${peso} ${tam}px ${css("--sans")}`; c.textAlign = al;
+    c.lineWidth = 3.5; c.strokeStyle = css("--surf"); c.strokeText(t, x, y); c.fillStyle = col; c.fillText(t, x, y);
+  };
+  const ej = Object.fromEntries(D.derechos.map(d => [d.n, d]));
+  [["CH VERACRUZ", "Veracruz", -14, 4, "right"], ["CH CHADÍN 2", "Chadín 2", 14, 8, "left"], ["CH CHAGLLA (2009)", "Chaglla", 14, 4, "left"]].forEach(([n, t, dx, dy, al]) => {
+    const d = ej[n]; if (!d) return;
+    c.font = `600 12.5px ${css("--sans")}`;
+    let x = d.xy[0] * k + dx, y = d.xy[1] * k + dy;
+    if (al === "right" && x - c.measureText(t).width < 4) { al = "left"; x = d.xy[0] * k - dx; y += 16; }  // sin espacio a la izquierda
+    halo(t, x, y, css("--def"), 600, 12.5, al);
+  });
+  D.rotulos.forEach(r => { c.save(); c.translate(r.xy[0] * k, r.xy[1] * k); c.rotate(r.rot * Math.PI / 180); halo(T(r.t), 0, 0, css("--libre"), 500, 13, "left", true); c.restore(); });
+  Object.entries(D.ubic_tramos).forEach(([n, xy]) => {
+    const x = xy[0] * k, y = xy[1] * k, sel = n === st.tramo;
+    c.beginPath(); c.rect(x - 5, y - 5, 10, 10); c.fillStyle = sel ? css("--q95") : "#ffffff"; c.fill(); c.strokeStyle = css("--q95"); c.lineWidth = 2; c.stroke();
+    if (n.includes("Tingo")) halo("Tingo María", x - 10, y - 6, css("--q95"), 600, 12, "right");
+    pts.push({ x, y, r: 8, txt: EN ? `${T(n)} · flow point · click to view it` : `${n} · punto de caudal · clic para verlo`, tramo: n });
+  });
+  geo = { pts };
+  const m = dci("Marañón", st.esc), h = dci("Huallaga", st.esc);
+  $("#mapa-tit").textContent = `${ESC[st.esc][0]} · ${ESC[st.esc][1]}`;
+  $("#mapa-lead").textContent = EN ? (st.esc === 0
+    ? `Today, with the existing dams, almost the whole network remains connected to the outlet. The isolated part (in ochre) lies upstream of the upper Marañón dams and of Chaglla. DCI for potamodromous fish: ${fmt(m.dci_potamodromo)} in the Marañón and ${fmt(h.dci_potamodromo)} in the Huallaga.`
+    : `In red, the rivers that would be isolated from the outlet if ${st.esc === 1 ? "the definitive concessions" : "all rights on the network"} are built: almost the whole upper Marañón main channel. The DCI for potamodromous fish drops to ${fmt(m.dci_potamodromo)} in the Marañón and to ${fmt(h.dci_potamodromo)} in the Huallaga.`)
+    : st.esc === 0
+    ? `Hoy, con las presas existentes, casi toda la red sigue conectada con la salida. Lo aislado (en ocre) queda aguas arriba de las presas del alto Marañón y de Chaglla. DCI de potamódromos: ${fmt(m.dci_potamodromo)} en el Marañón y ${fmt(h.dci_potamodromo)} en el Huallaga.`
+    : `En rojo, los ríos que quedarían aislados de la salida si se construyen ${st.esc === 1 ? "las concesiones definitivas" : "todos los derechos en la red"}: casi todo el cauce del alto Marañón. El DCI de potamódromos baja a ${fmt(m.dci_potamodromo)} en el Marañón y a ${fmt(h.dci_potamodromo)} en el Huallaga.`;
+  $("#ley-esc").hidden = st.esc === 0;
+}
+function cerca(ev) {
+  const r = cv.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+  let best = null, bd = 1e9;
+  (geo ? geo.pts : []).forEach(p => { const d = Math.hypot(p.x - mx, p.y - my); if (d < Math.max(p.r + 3, 7) && d < bd) { bd = d; best = p; } });
+  return [best, mx, my];
+}
+cv.addEventListener("mousemove", ev => {
+  const [p, mx, my] = cerca(ev);
+  cv.style.cursor = p && p.tramo ? "pointer" : "default";
+  tip.hidden = !p; if (p) { tip.textContent = p.txt; tip.style.left = mx + "px"; tip.style.top = my + "px"; tip.classList.toggle("izq", mx > cv.clientWidth * 0.55); }
+});
+cv.addEventListener("mouseleave", () => tip.hidden = true);
+cv.addEventListener("click", ev => { const [p] = cerca(ev); if (p && p.tramo) { set({ tramo: p.tramo }); verVista("cau"); } });
+
+// ---------- caudal ----------
+function caudal() {
+  const t = D.tramos[st.tramo], b = t.banda;
+  $("#cau-tit").textContent = T(`${st.tramo.replace(" · ", " en ").replace("zona de ", "la zona de ")}`);
+  const seco = t.q_medio_mensual.indexOf(Math.min(...t.q_medio_mensual));
+  $("#cau-lead").textContent = EN
+    ? `In ${MESN[seco]}, the driest month, 15% of mean flow is ${fmt(t.ref15[seco])} m³/s. The river exceeds ${fmt(t.q95_mensual[seco])} m³/s on 95% of the days in that month, so the 15% reference sits ${fmt(t.q95_mensual[seco] / t.ref15[seco], 1)} times below its usual low flow.`
+    : `En ${MESN[seco]}, el mes más seco, el 15 % del caudal medio es ${fmt(t.ref15[seco])} m³/s. El río supera ${fmt(t.q95_mensual[seco])} m³/s el 95 % de los días de ese mes, así que la referencia del 15 % queda ${fmt(t.q95_mensual[seco] / t.ref15[seco], 1)} veces por debajo de su caudal bajo habitual.`;
+  $("#kpis").innerHTML = [
+    ["Caudal medio", fmt(t.q_medio) + " m³/s"],
+    ["Q95 anual", fmt(t.q95) + " m³/s"],
+    ["7Q10", fmt(t["7q10"]) + " m³/s"],
+    ["Mes húmedo / mes seco", fmt(t.razon_max_min_mes, 1) + (EN ? " times" : " veces")],
+    ["Mínimo de 7 días", `${fmt(t.min7_anual_minimo)} m³/s (${t.min7_anual_anio_minimo})`],
+    ["Días en revisión", fmt(t.dias_en_revision)],
+  ].map(([k, v]) => `<div class="kpi"><span class="k">${T(k)}</span><span class="v">${v}</span></div>`).join("");
+  const vmax = Math.max(...b.p90, ...t.q_medio_mensual), paso = vmax > 1000 ? 250 : 200, top = Math.ceil(vmax / paso) * paso;
+  const W = 680, H = 300, L = 46, Bm = 22, Tp = 10, R = 10;
+  const x = i => L + (i + 0.5) * (W - L - R) / 12, y = v => Tp + (H - Tp - Bm) * (1 - v / top);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${T("Régimen mensual de caudal")}">`;
+  for (let v = 0; v <= top; v += paso) s += `<line class="eje" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+  s += `<polygon fill="var(--senamhi)" opacity=".22" points="${b.p90.map((v, i) => `${x(i)},${y(v)}`).join(" ")} ${b.p10.map((v, i) => `${x(i)},${y(v)}`).reverse().join(" ")}"/>`;
+  const linea = (arr, col, w, dash, nom) => `<polyline fill="none" stroke="var(${col})" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ""} points="${arr.map((v, i) => `${x(i)},${y(v)}`).join(" ")}"/>` +
+    arr.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="7" fill="transparent"><title>${T(nom)} ${MESN[i]}: ${fmt(v)} m³/s</title></circle>`).join("");
+  s += linea(b.p50, "--senamhi", 2.4, "", "Mediana");
+  s += linea(t.q95_mensual, "--q95", 2.2, "6 4", "Q95");
+  s += linea(t.ref15, "--alerta", 2.2, "", "15 % del caudal medio");
+  MESES.forEach((m, i) => s += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${m}</text>`);
+  s += `<text x="${L}" y="${Tp + 2}" dy="-1" style="font-family:var(--sans)" transform="translate(4,8)">m³/s</text>`;
+  $("#regimen").innerHTML = s + "</svg>";
+}
+
+// ---------- derechos ----------
+function derechos() {
+  const lista = D.derechos.filter(d => st.fil === "todos" || d.def).sort((a, b) => b.mw - a.mw);
+  const tot = lista.reduce((a, d) => a + d.mw, 0);
+  const nl = lista.length;
+  $("#der-tit").textContent = EN
+    ? `${nl} ${st.fil === "def" ? pl(nl, "definitive concession", "definitive concessions") : pl(nl, "generation right", "generation rights")} · ${fmt(tot)} MW`
+    : `${nl} ${st.fil === "def" ? pl(nl, "concesión definitiva", "concesiones definitivas") : pl(nl, "derecho de generación", "derechos de generación")} · ${fmt(tot)} MW`;
+  let acum = 0, h = `<thead><tr><th style="text-align:left">${T("Derecho")}</th><th>${T("Tipo")}</th><th>MW</th><th style="text-align:left">${T("Peso en el total")}</th><th>${T("Cuenca")}</th><th>${T("En la red")}</th><th>${EN ? "Barrier in" : "Barrera en"} ${ESC[st.esc][0]}</th><th>${T("Caudal medio en el eje")}</th></tr></thead><tbody>`;
+  lista.forEach(d => {
+    acum += d.mw;
+    h += `<tr><td class="n">${d.n}</td><td style="font-family:var(--sans)"><i class="dot" style="background:var(${TIPO[d.tipo][1]})"></i>${TIPO[d.tipo][0]}</td><td>${fmt(d.mw, d.mw < 10 ? 2 : 0)}</td>
+      <td style="text-align:left"><span class="barra-mw" style="width:${Math.max(1, 100 * d.mw / lista[0].mw).toFixed(1)}%"></span></td>
+      <td style="font-family:var(--sans)">${d.hua ? "Huallaga" : "Marañón"}</td><td>${d.red ? T("sí") : "no"}</td><td>${esBarrera(d, st.esc) ? T("sí") : "no"}</td><td>${d.q == null ? SD : fmt(d.q) + " m³/s"}</td></tr>`;
+  });
+  $("#tabla").innerHTML = h + "</tbody>";
+}
+
+// ---------- DCI ----------
+function conectividad() {
+  const W = 640, L = 92, R = 60, rowH = 24, campo = st.pez;
+  let s = "", y = 8;
+  ["Marañón", "Huallaga"].forEach(cu => {
+    s += `<text x="0" y="${y + 12}" style="font-family:var(--sans);font-weight:600;fill:var(--ink);font-size:12.5px">${cu}</text>`; y += 20;
+    [0, 1, 2].forEach(k => {
+      const r = dci(cu, k), v = r[campo], x1 = L + (W - L - R) * v / 100, act = k === st.esc;
+      s += `<text x="${L - 8}" y="${y + 13}" text-anchor="end" style="font-family:var(--sans);font-size:12px;${act ? "font-weight:700;fill:var(--ink)" : ""}">${ESC[k][0]} · ${r.barreras_en_red} ${EN ? pl(r.barreras_en_red, "barrier", "barriers") : pl(r.barreras_en_red, "barrera", "barreras")}</text>`;
+      s += `<rect x="${L}" y="${y + 2}" width="${x1 - L}" height="16" fill="var(--libre)" opacity="${act ? 1 : .4}"/>`;
+      s += `<text x="${x1 + 6}" y="${y + 14}" style="fill:var(--ink)">${fmt(v, 1)}</text>`;
+      y += rowH;
+    });
+    y += 12;
+  });
+  const H = y + 22, xs = v => L + (W - L - R) * v / 100;
+  const ej = [0, 25, 50, 75, 100].map(t => `<line class="eje" x1="${xs(t)}" x2="${xs(t)}" y1="26" y2="${H - 20}"/><text x="${xs(t)}" y="${H - 6}" text-anchor="middle">${t}</text>`).join("");
+  $("#dci").innerHTML = `<div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:480px" role="img" aria-label="${T("Índice DCI por escenario")}">${ej}${s}</svg></div>`;
+  const m = k => dci("Marañón", k)[campo], h = k => dci("Huallaga", k)[campo];
+  const pts = (a, b) => fmt(a) === "1" && fmt(b) === "1";  // «1 y 1 punto menos»
+  $("#dci-cards").innerHTML = (EN ? [
+    ["Today", `With the existing dams, the DCI is ${fmt(m(0))} in the Marañón and ${fmt(h(0))} in the Huallaga. The Huallaga has a single existing dam on the network.`],
+    ["If the definitive concessions are built", `It drops to ${fmt(m(1))} in the Marañón and to ${fmt(h(1))} in the Huallaga, ${fmt(m(0) - m(1))} and ${fmt(h(0) - h(1))} ${pts(m(0) - m(1), h(0) - h(1)) ? "point" : "points"} lower.`],
+    ["The other rights", `Authorisations and informants add very little capacity and barely change the index: ${fmt(m(2), 1)} and ${fmt(h(2), 1)}.`],
+  ] : [
+    ["Hoy", `Con las presas existentes, el DCI es ${fmt(m(0))} en el Marañón y ${fmt(h(0))} en el Huallaga. En el Huallaga hay una sola presa existente en la red.`],
+    ["Si se construyen las concesiones definitivas", `Baja a ${fmt(m(1))} en el Marañón y a ${fmt(h(1))} en el Huallaga: ${fmt(m(0) - m(1))} y ${fmt(h(0) - h(1))} ${pts(m(0) - m(1), h(0) - h(1)) ? "punto" : "puntos"} menos.`],
+    ["Los demás derechos", `Las autorizaciones e informantes suman muy poca potencia y casi no cambian el índice: ${fmt(m(2), 1)} y ${fmt(h(2), 1)}.`],
+  ]).map(([t, x]) => `<div class="card"><b>${t}</b>${x}</div>`).join("");
+}
+
+const render = { mapa, cau: caudal, der: derechos, dci: conectividad, met: () => {} };
+function verVista(v) {
+  st.vista = v;
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === v));
+  document.querySelectorAll(".vista").forEach(s => s.hidden = s.id !== "v-" + v);
+  render[v]();
+}
+function set(cambio) {
+  Object.assign(st, cambio);
+  $("#tramo").value = st.tramo;
+  const vista = $("#v-" + st.vista);
+  vista.classList.add("recalc");
+  setTimeout(() => { cifras(); render[st.vista](); vista.classList.remove("recalc"); }, 120);
+}
+$("#tramo").innerHTML = Object.keys(D.tramos).map(n => `<option value="${n}">${T(n)}</option>`).join("");
+$("#tramo").onchange = ev => { if (st.vista !== "cau" && st.vista !== "mapa") verVista("cau"); set({ tramo: ev.target.value }); };
+document.querySelectorAll("input[name=esc]").forEach(i => i.onchange = () => set({ esc: +i.value }));
+document.querySelectorAll("input[name=fil]").forEach(i => i.onchange = () => { if (st.vista !== "der") verVista("der"); set({ fil: i.value }); });
+document.querySelectorAll("input[name=pez]").forEach(i => i.onchange = () => { if (st.vista !== "dci") verVista("dci"); set({ pez: i.value }); });
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => verVista(b.dataset.v));
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => st.vista === "mapa" && mapa(), 150); });
+window.addEventListener("temacambio", () => render[st.vista]());
+cifras(); mapa();
+})();
+</script>

@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Tema del sitio (igual que el Explorador del Rímac): data-theme de la página del sitio, o prefers-color-scheme */
+(function () {
+  var doc = document.documentElement;
+  function sitio() { try { var t = window.top; return (t !== window && t.document) ? t : null; } catch (e) { return null; } }
+  if (window.self !== window.top) doc.classList.add("incrustada");
+  function tema() {
+    var s = sitio(), a = s && s.document.documentElement.getAttribute("data-theme");
+    if (a === "dark" || a === "light") return a;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function aplicar() {
+    var t = tema();
+    if (doc.getAttribute("data-theme") === t) return;
+    doc.setAttribute("data-theme", t);
+    window.dispatchEvent(new Event("temacambio"));
+  }
+  aplicar();
+  var s = sitio();
+  if (s) new s.MutationObserver(aplicar).observe(s.document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", aplicar);
+})();
+const EN = new URLSearchParams(location.search).get("lang") === "en";
+if (EN) document.documentElement.lang = "en";
+</script>
+<style>body { margin: 0 } img { max-width: 100% } [hidden] { display: none !important }</style>
+<title>Quita una presa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Disposición tipo app Shiny: barra superior, panel lateral de controles y pestañas de salida */
+:root {
+  --bg: #f5f4f0; --surf: #ffffff; --ink: #132019; --ink6: #56615a; --line: #d9d7cf; --grid: #e6e4dd;
+  --signal: #0f8a5f; --senamhi: #006c66; --v2: #0075d2; --v3: #8d1767; --pisco: #c66b00; --igp: #757d74;
+  --agua: #628fbc; --alerta: #af2b25; --ok: #0f8a5f; --warn: #b07800;
+  --libre: #0075d2; --existente: #af6533; --arcilla: #d9a07c; --corte: #c66b00; --def: #af2b25; --aut: #8d1767; --inf: #757d74; --q95: #132019;
+  --nav: #0a3835; --nav-ink: #e9f5f3; --accent: #006f4c; --accent-ink: #ffffff; --map-land: #f5f4f0; --map-boundary: #969a92; --map-highlight: #0f8a5f; --map-label: #132019; --map-halo: #ffffff; --ub-fondo: #ffffff; --ub-borde: #e7e6e0;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #132019; --surf: #212c25; --ink: #f5f4f0; --ink6: #aab5ad; --line: #3a463e; --grid: #303b34;
+  --signal: #3fbf8f; --senamhi: #4fb8af; --v2: #4da3ff; --v3: #d65fae; --pisco: #f0963a; --igp: #a3aaa2;
+  --agua: #7fa8d4; --alerta: #ef6b62; --ok: #3fbf8f; --warn: #e0a83a; --libre: #4da3ff; --existente: #d98a55; --arcilla: #c89a7c; --corte: #f0963a; --def: #ef6b62; --aut: #d65fae; --inf: #a3aaa2; --q95: #e8ece9; --nav: #08231f; --nav-ink: #e9f5f3; --accent: #3de0a2; --accent-ink: #132019; --map-land: #212c25; --map-boundary: #56615a; --map-highlight: #3de0a2; --map-label: #f5f4f0; --map-halo: #132019; --ub-fondo: #132019; --ub-borde: #303b34; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #132019; --surf: #212c25; --ink: #f5f4f0; --ink6: #aab5ad; --line: #3a463e; --grid: #303b34;
+  --signal: #3fbf8f; --senamhi: #4fb8af; --v2: #4da3ff; --v3: #d65fae; --pisco: #f0963a; --igp: #a3aaa2;
+  --agua: #7fa8d4; --alerta: #ef6b62; --ok: #3fbf8f; --warn: #e0a83a; --libre: #4da3ff; --existente: #d98a55; --arcilla: #c89a7c; --corte: #f0963a; --def: #ef6b62; --aut: #d65fae; --inf: #a3aaa2; --q95: #e8ece9; --nav: #08231f; --nav-ink: #e9f5f3; --accent: #3de0a2; --accent-ink: #132019; --map-land: #212c25; --map-boundary: #56615a; --map-highlight: #3de0a2; --map-label: #f5f4f0; --map-halo: #132019; --ub-fondo: #132019; --ub-borde: #303b34; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5 }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1320px; margin: 0 auto }
+header.nav { background: var(--nav); color: var(--nav-ink) }
+header.nav .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding-block: 14px }
+header.nav .marca { font-weight: 700; letter-spacing: .04em; font-size: 13px; text-transform: uppercase; opacity: .85 }
+header.nav h1 { font-size: 19px; font-weight: 600; margin: 0; text-wrap: balance }
+header.nav .tag { font-family: var(--mono); font-size: 12px; opacity: .75; margin-left: auto }
+.cifras { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-block: 14px 4px }
+.cifra b { font-family: var(--mono); font-size: 22px; font-weight: 600; color: var(--senamhi); font-variant-numeric: tabular-nums }
+.cifra span { color: var(--ink6); font-size: 13px; margin-left: 6px }
+.app { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 18px; padding-block: 14px 32px }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr) } }
+aside.panel { background: var(--surf); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 18px; align-self: start; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px) }
+@media (max-width: 860px) { aside.panel { position: static } }
+.ctl label.t, .ctl .t { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink6); margin-bottom: 6px }
+.ctl select { width: 100%; font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink) }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden }
+.seg input { position: absolute; opacity: 0; pointer-events: none }
+.seg label { flex: 1; text-align: center; padding: 7px 4px; cursor: pointer; font-size: 13.5px; border-right: 1px solid var(--line); user-select: none }
+.seg label:last-of-type { border-right: 0 }
+.seg input:checked + label { background: var(--accent); color: var(--accent-ink); font-weight: 600 }
+.seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -2px }
+.chk { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; cursor: pointer }
+.chk input { margin-top: 3px; accent-color: var(--accent) }
+.ayuda { font-size: 12.5px; color: var(--ink6); margin: 6px 0 0 }
+.panel .pie { font-size: 12px; color: var(--ink6); border-top: 1px solid var(--line); padding-top: 12px }
+main { min-width: 0 }
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto }
+.tabs button { font: inherit; font-size: 14px; background: none; border: 0; border-bottom: 2px solid transparent; padding: 9px 14px; color: var(--ink6); cursor: pointer; white-space: nowrap }
+.tabs button:hover { color: var(--accent) }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600 }
+.tabs button:focus-visible { outline: 2px solid var(--accent) }
+.vista { background: var(--surf); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 6px 6px; padding: 18px; display: flex; flex-direction: column; gap: 16px; transition: opacity .18s }
+.vista.recalc { opacity: .45 }
+@media (prefers-reduced-motion: reduce) { .vista { transition: none } }
+h2 { font-size: 17px; font-weight: 600; margin: 0; text-wrap: balance }
+.lead { color: var(--ink6); margin: 0; max-width: 68ch }
+.fila { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px }
+@media (max-width: 1050px) { .fila { grid-template-columns: minmax(0, 1fr) } }
+.mapa-caja { position: relative }
+canvas#mapa { width: 100%; display: block; cursor: crosshair; border-radius: 4px }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: 12px; padding: 5px 8px; border-radius: 4px; white-space: nowrap; transform: translate(12px, -110%) }
+.ley { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink6); max-width: 360px }
+.ley .barra { height: 10px; border-radius: 2px }
+.ley .ticks { display: flex; justify-content: space-between; font-family: var(--mono); font-variant-numeric: tabular-nums }
+.simb { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink6) }
+.simb i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px }
+.kpi { border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px }
+.kpi .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink6) }
+.kpi .v { font-family: var(--mono); font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums }
+.pill { align-self: flex-start; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor }
+.pill.ok { color: var(--ok) } .pill.warn { color: var(--warn) } .pill.bad { color: var(--alerta) }
+.nota { font-size: 13px; color: var(--ink6); border-left: 3px solid var(--warn); padding-left: 10px; margin: 0 }
+svg text { fill: var(--ink6); font-family: var(--mono); font-size: 11px }
+svg .eje { stroke: var(--grid) }
+.tabla-caja { overflow-x: auto }
+table { border-collapse: collapse; font-size: 13px; width: 100%; min-width: 720px }
+th, td { padding: 7px 8px; text-align: center; font-variant-numeric: tabular-nums }
+th { font-weight: 600; font-size: 12px; color: var(--ink6); border-bottom: 1px solid var(--line) }
+th.g { border-bottom: 0; text-transform: uppercase; letter-spacing: .05em; font-size: 11px }
+td { font-family: var(--mono); border-bottom: 1px solid var(--surf) }
+td.n { font-family: var(--sans); text-align: left; white-space: nowrap; color: var(--ink) }
+tr.sel td.n { font-weight: 700 }
+tr.sel td.n::before { content: "▸ "; color: var(--senamhi) }
+tbody tr { cursor: pointer }
+.col-sel { box-shadow: inset 0 0 0 2px var(--ink) }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px }
+.card { border: 1px solid var(--line); border-radius: 5px; padding: 12px 14px; font-size: 13.5px }
+.card b { display: block; margin-bottom: 4px }
+.fuentes { font-size: 12.5px; color: var(--ink6); display: flex; flex-direction: column; gap: 6px; margin: 0; padding-left: 18px }
+footer { color: var(--ink6); font-size: 12px; padding-block: 0 28px }
+[hidden] { display: none !important }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px }
+.barra-mw { display: inline-block; height: 9px; background: var(--def); border-radius: 1px; min-width: 2px }
+.tip.izq { transform: translate(calc(-100% - 12px), -110%) }
+td.n { white-space: normal; min-width: 160px }
+.mapa-fila { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start }
+@media (max-width: 760px) { .mapa-fila { grid-template-columns: minmax(0, 1fr) } }
+.mapa-caja canvas { cursor: default }
+.leyenda { display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: var(--ink) }
+.leyenda .t { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink6); margin-top: 8px }
+.leyenda .t:first-child { margin-top: 0 }
+.leyenda span { display: flex; align-items: center; gap: 9px }
+.leyenda i { flex: none; display: inline-block }
+.leyenda .ln { width: 24px; height: 3px; border-radius: 2px }
+.leyenda .tri { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 11px solid var(--ink); margin-inline: 6px }
+.leyenda .cir { width: 14px; height: 14px; border-radius: 50%; border: 2px solid; margin-inline: 5px }
+.leyenda .cua { width: 10px; height: 10px; border: 2px solid var(--q95); background: var(--surf); margin-inline: 7px }
+.kpi-fila { padding-block: 14px 0; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) }
+.kpi .dif { font-size: 12px; color: var(--ink6) }
+.kpi .dif.sube { color: var(--ok) } .kpi .dif.baja { color: var(--alerta) }
+.seg4 { flex-wrap: wrap } .seg4 label { flex: 1 1 45%; border-bottom: 1px solid var(--line) }
+input[type=range] { width: 100%; accent-color: var(--accent) }
+.lista { display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto; border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px }
+.lista .grupo { display: flex; flex-direction: column; gap: 3px }
+.lista .grupo b { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink6) }
+.lista .item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 7px; align-items: center; font-size: 13px; cursor: pointer }
+.lista .item input { accent-color: var(--def) }
+.lista .item em { font-style: normal; font-family: var(--mono); font-size: 11.5px; color: var(--ink6) }
+.boton { font: inherit; font-size: 13px; margin-top: 8px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); cursor: pointer; width: 100% }
+.boton:hover { border-color: var(--ink6) }
+.barra-ley { height: 10px; border-radius: 2px }
+.leyenda .ticks { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; color: var(--ink6) }
+.leyenda .cir.quitada { border: 1.5px dashed var(--ink6); background: transparent }
+.ranking { display: flex; flex-direction: column; gap: 4px }
+.rk { font: inherit; font-size: 12.5px; display: grid; grid-template-columns: 175px minmax(0, 1fr) 48px; gap: 8px; align-items: center; background: none; border: 0; padding: 3px 0; color: var(--ink); cursor: pointer; text-align: left }
+.rk span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }  /* block: la leyenda pone flex a sus span */
+.rk i { display: block; height: 9px; background: var(--ok); border-radius: 1px }
+.rk em { font-style: normal; font-family: var(--mono); font-size: 12px; text-align: right }
+.rk:hover span { text-decoration: underline }
+.fuera { display: block; font-size: 11px; color: var(--ink6); white-space: normal; text-decoration: none }
+main { display: flex; flex-direction: column; gap: 18px }
+main .vista { border-top: 1px solid var(--line); border-radius: 6px }
+.leyenda .rom { width: 11px; height: 11px; background: var(--aut); transform: rotate(45deg); margin-inline: 7px }
+.lista .item.cab { border-bottom: 1px solid var(--line); padding-bottom: 3px }
+.lista .item.cab b { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink6) }
+.borrar { font: inherit; border: 0; background: none; color: var(--ink6); cursor: pointer; font-size: 16px; line-height: 1; padding: 0 4px }
+.borrar:hover { color: var(--alerta) }
+.mapa-caja canvas { touch-action: none; border-radius: 4px }
+.zoom { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--surf) }
+.zoom button { font: inherit; font-size: 17px; width: 32px; height: 32px; border: 0; border-bottom: 1px solid var(--line); background: var(--surf); color: var(--ink); cursor: pointer }
+.zoom button:last-child { border-bottom: 0; font-size: 15px }
+.zoom button:hover { background: var(--bg) }
+.zoom button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px }
+.zoom-ayuda { margin: 6px 0 0 }
+/* mapa de ubicación del Perú (Natural Earth, dominio público); misma especificación en los cuatro casos */
+.ubic { width: 90px; height: auto; pointer-events: none; flex: none; overflow: visible; z-index: 2; padding: 5px; box-sizing: border-box; background: var(--ub-fondo); border: 1px solid var(--ub-borde); border-radius: 4px }
+.ubic .pais { fill: var(--map-land); stroke: var(--map-boundary); stroke-width: 1px; vector-effect: non-scaling-stroke }
+.ubic .rec { fill: none; stroke: var(--map-highlight); stroke-width: 1.75px; vector-effect: non-scaling-stroke }
+.mapa-fila .leyenda { align-self: stretch }
+.leyenda .ubic { margin-top: auto; align-self: flex-end }
+@media (max-width: 520px) { .ubic, .mapa-caja .ubic { display: none !important } }
+/* dentro del sitio (iframe) la franja del título sobra: la página ya lo muestra */
+.incrustada header.nav { display: none }
+</style>
+
+<header class="nav"><div class="wrap">
+  <span class="marca">M&amp;T · Caso 4</span>
+  <h1>Quita una presa: conectividad del Marañón y el Huallaga</h1>
+  <span class="tag">riverconn · DCI y PCI · ríos de 5 m³/s o más</span>
+</div></header>
+
+<div class="wrap">
+  <div class="kpis kpi-fila" id="kpis"></div>
+  <div class="app">
+    <aside class="panel" aria-label="Controles">
+      <div class="ctl">
+        <span class="t">Punto de partida</span>
+        <div class="seg seg4" role="radiogroup">
+          <input type="radio" name="base" id="b0" value="ninguna"><label for="b0">Sin barreras</label>
+          <input type="radio" name="base" id="b1" value="E1" checked><label for="b1">Hoy</label>
+          <input type="radio" name="base" id="b2" value="E2"><label for="b2">+ definitivas</label>
+          <input type="radio" name="base" id="b3" value="E3"><label for="b3">+ todos</label>
+        </div>
+        <p class="ayuda" id="base-ayuda"></p>
+      </div>
+      <div class="ctl">
+        <span class="t">Color del mapa</span>
+        <div class="seg" role="radiogroup">
+          <input type="radio" name="capa" id="c-pci" value="pci" checked><label for="c-pci">Hábitat al alcance</label>
+          <input type="radio" name="capa" id="c-sal" value="sal"><label for="c-sal">Unido a la salida</label>
+        </div>
+      </div>
+      <div class="ctl">
+        <label class="t" for="umbral">Migración: la mitad llega a <span id="umbral-v"></span></label>
+        <input type="range" id="umbral" min="50" max="500" step="25" value="200">
+        <p class="ayuda">Distancia a la que la probabilidad de que el pez llegue cae a la mitad. Cambia el PCI; el DCI no depende de la distancia.</p>
+      </div>
+      <div class="ctl">
+        <span class="t">Barreras</span>
+        <p class="ayuda" style="margin:0 0 6px">Clic en una barrera del mapa para quitarla o ponerla. Clic en cualquier río para poner una barrera nueva ahí.</p>
+        <div id="lista" class="lista"></div>
+        <button type="button" id="reset" class="boton">Volver al punto de partida (borra las nuevas)</button>
+      </div>
+    </aside>
+
+    <main>
+      <section class="vista">
+        <h2 id="tit"></h2>
+        <p class="lead" id="lead"></p>
+        <div class="mapa-fila">
+          <div class="mapa-caja"><canvas id="mapa" aria-label="Mapa de conectividad de la red de ríos"></canvas><div class="tip" id="tip" hidden></div>
+            <div class="zoom" role="group" aria-label="Acercar o alejar el mapa"><button type="button" id="z-mas" aria-label="Acercar">+</button><button type="button" id="z-menos" aria-label="Alejar">−</button><button type="button" id="z-ini" aria-label="Ver toda la cuenca">⤢</button></div>
+            <p class="ayuda zoom-ayuda">Rueda del ratón, doble clic o pellizco para acercar; arrastra para moverte.</p></div>
+          <div class="leyenda">
+            <span class="t" id="ley-t"></span>
+            <div class="barra-ley" id="ley-barra"></div>
+            <div class="ticks" id="ley-ticks"></div>
+            <span class="t">Barreras</span>
+            <span><i class="tri"></i>Presa existente</span>
+            <span><i class="cir" style="border-color:var(--def);background:#fff"></i>Concesión o derecho construido en el escenario</span>
+            <span><i class="cir quitada"></i>Quitada o sin construir (clic para ponerla)</span>
+            <span><i class="rom"></i>Barrera nueva (clic para borrarla)</span>
+            <span class="t">Qué barrera pesa más</span>
+            <p class="ayuda" style="margin:0">Puntos de DCI del Marañón que se ganan si se quita cada barrera activa, una a la vez. Al pasar el cursor por una barrera o un río ves también el cambio del PCI.</p>
+            <div id="ranking" class="ranking"></div>
+            <svg class="ubic" viewBox="0 0 100 146.56" role="img" aria-label="Ubicación del ámbito en el Perú"><title>Ubicación del ámbito en el Perú</title><path class="pais" d="M89.9,33.6L89.8,34.1L89.2,34.4L88.6,34.0L87.7,34.1L86.4,32.9L83.3,33.1L81.9,34.5L75.0,35.7L71.0,38.0L68.3,40.2L66.8,40.7L66.1,44.8L64.0,48.5L64.8,50.5L64.8,51.4L64.0,52.2L61.9,53.2L59.9,55.0L59.5,56.4L60.2,58.2L58.3,58.8L58.3,59.8L58.0,60.2L60.2,62.0L59.8,63.2L60.8,64.3L61.6,66.5L63.0,67.6L63.5,69.0L66.1,71.7L66.1,72.7L64.2,75.0L67.4,75.0L70.8,75.8L71.3,76.2L71.7,77.9L72.4,78.5L72.4,79.8L79.8,79.5L85.3,75.2L84.9,76.1L85.1,77.4L84.6,78.3L84.5,87.8L85.4,87.3L86.5,88.2L87.3,88.3L89.9,87.2L92.9,87.4L100.0,99.8L99.4,100.6L99.4,101.3L97.7,102.8L97.6,107.7L96.9,109.2L98.5,113.1L97.5,113.9L97.4,114.8L95.7,116.5L95.3,117.7L94.7,118.1L94.6,119.5L96.1,121.7L94.2,124.9L95.8,129.0L96.5,129.6L98.2,129.9L98.8,130.5L97.3,131.6L97.3,132.9L95.9,133.9L94.0,136.5L92.6,137.4L92.4,137.8L93.4,138.9L93.5,139.8L92.1,141.0L90.8,141.4L91.2,143.7L90.2,145.4L88.2,146.4L86.3,146.6L79.0,141.3L78.5,139.2L77.5,138.1L72.9,135.8L70.1,133.5L67.5,132.7L62.7,130.2L60.1,129.4L56.8,127.1L55.0,126.5L49.3,123.1L45.9,119.0L42.7,116.8L40.8,113.6L39.9,112.8L39.8,111.4L39.2,110.7L40.1,110.2L40.7,107.9L40.4,106.7L38.2,103.6L35.6,98.5L33.1,96.2L32.5,93.1L31.8,92.0L29.3,90.1L28.5,86.4L24.9,80.5L22.9,74.7L21.1,71.5L20.3,68.7L18.4,65.4L15.5,62.4L13.6,58.1L10.6,53.9L9.7,52.9L4.1,50.0L1.5,48.2L1.4,46.7L1.9,46.2L2.7,46.6L3.2,46.4L3.6,44.8L3.1,43.5L1.3,41.0L1.8,39.9L0.0,37.1L0.8,33.6L4.3,29.5L8.0,26.8L8.4,27.1L9.1,30.7L8.2,31.7L7.1,31.5L6.7,31.8L6.7,33.0L7.8,33.4L6.8,35.1L7.5,35.4L9.5,34.1L12.2,35.5L13.4,35.3L14.4,36.0L14.5,37.1L15.9,39.1L18.2,39.5L19.1,38.6L19.2,37.4L21.0,36.2L21.2,35.4L21.0,34.3L23.1,29.9L23.6,26.9L24.1,26.9L24.6,27.6L25.1,27.4L24.9,26.5L27.5,23.5L36.8,20.2L41.5,16.7L45.6,11.9L46.9,7.1L47.3,7.4L48.1,7.3L48.0,4.4L45.1,0.6L47.4,0.8L48.3,0.0L49.0,0.1L50.5,1.2L51.7,1.3L52.0,2.1L53.1,2.6L54.7,4.3L55.3,6.5L56.0,7.4L57.6,7.9L59.1,9.2L60.6,9.7L61.8,11.3L62.0,13.2L64.3,14.3L64.9,16.3L64.7,17.9L66.4,18.8L68.9,18.5L70.7,19.1L72.1,18.9L73.9,18.3L75.8,16.9L78.6,18.4L80.2,18.2L82.0,17.3L88.9,21.0L89.0,21.7L83.8,29.9L85.4,30.6L86.9,30.2Z"/><rect class="rec" x="13.59" y="14.33" width="48.81" height="71.53"/></svg>
+          </div>
+        </div>
+      </section>
+      <section class="vista metodo">
+        <h2>Cómo se calcula</h2>
+        <div class="cards">
+          <div class="card"><b>Red</b>Ríos HydroRIVERS de 5 m³/s o más de la cuenca del Marañón, con el Huallaga y los aportes de Ecuador: 29 363 km en 1 729 eslabones entre confluencias y barreras. Cada barrera es impasable. El mapa se recorta al ámbito ANA del Marañón, como el explorador del caso: los ríos de Ecuador y sus 7 presas existentes quedan fuera del dibujo, pero cuentan en el DCI, el PCI y el ranking, donde llevan la nota «fuera del mapa».</div>
+          <div class="card"><b>DCI</b>Probabilidad de que dos puntos de la red estén conectados sin cruzar una barrera (Cote et al. 2009), de 0 a 100. «Unido a la salida» es la parte de la red conectada con la desembocadura, la que importa a los peces que bajan y suben todo el río.</div>
+          <div class="card"><b>PCI</b>Probabilidad de conectividad (Saura y Pascual-Hortal 2007) en su versión de riverconn (Baldan et al. 2022): dos tramos cuentan como conectados si no hay barreras entre ellos, con una probabilidad que cae con la distancia (exponencial). Cada tramo pesa por su largo y por su hábitat para un pez de tierras bajas, exp(−0,001 × altitud), la función del tutorial de riverconn. Se muestra como % del PCI de la misma red sin barreras.</div>
+        </div>
+        <p class="ayuda">Los resultados coinciden con riverconn 0.3.31 en R, con una corrección: en esa versión, la distancia entre eslabones vecinos tomaba solo el largo del eslabón de aguas arriba y no el promedio de los dos. Ejes de los derechos aproximados (MINEM). Un derecho de generación no es una presa construida.</p>
+        <ul class="fuentes">
+          <li>Baldan, D. et al. 2022, «Introducing riverconn: an R package to assess river connectivity indices», Environmental Modelling &amp; Software, doi:10.1016/j.envsoft.2022.105470.</li>
+          <li>Ríos: Grill et al. 2019 (CC BY 4.0) sobre HydroRIVERS (Lehner y Grill 2013). Presas: Global Dam Watch v1.0 (CC BY 4.0). Derechos: MINEM (ODC-By). Relieve: Copernicus GLO-30.</li>
+          <li>Contorno del Perú del mapa de ubicación: Natural Earth (dominio público).</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</div>
+<footer><div class="wrap">Elaboración: M&amp;T. Mapas &amp; Teledetección · Modelos &amp; Tendencias.</div></footer>
+
+<script type="application/json" id="datos">__DATOS__</script>
+<script>
+(() => {
+const D = JSON.parse(document.getElementById("datos").textContent);
+const $ = s => document.querySelector(s);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+// ---------- idioma: ?lang=en ----------
+const I18N = {
+  // HTML estático
+  "M&T · Caso 4": "M&T · Case 4",
+  "Quita una presa: conectividad del Marañón y el Huallaga": "Remove a dam: connectivity of the Marañón and the Huallaga",
+  "riverconn · DCI y PCI · ríos de 5 m³/s o más": "riverconn · DCI and PCI · rivers of 5 m³/s or more",
+  "Controles": "Controls",
+  "Punto de partida": "Starting point",
+  "Sin barreras": "No barriers",
+  "Hoy": "Today",
+  "+ definitivas": "+ definitive",
+  "+ todos": "+ all rights",
+  "Color del mapa": "Map colour",
+  "Hábitat al alcance": "Habitat within reach",
+  "Unido a la salida": "Linked to the outlet",
+  "Migración: la mitad llega a": "Migration: half the fish reach",
+  "Distancia a la que la probabilidad de que el pez llegue cae a la mitad. Cambia el PCI; el DCI no depende de la distancia.": "Distance at which the probability that a fish gets there falls by half. It changes the PCI; the DCI does not depend on distance.",
+  "Barreras": "Barriers",
+  "Clic en una barrera del mapa para quitarla o ponerla. Clic en cualquier río para poner una barrera nueva ahí.": "Click a barrier on the map to remove it or add it back. Click any river to place a new barrier there.",
+  "Volver al punto de partida (borra las nuevas)": "Back to the starting point (deletes new barriers)",
+  "Mapa de conectividad de la red de ríos": "Connectivity map of the river network",
+  "Acercar o alejar el mapa": "Zoom the map in or out",
+  "Acercar": "Zoom in",
+  "Alejar": "Zoom out",
+  "Ver toda la cuenca": "Show the whole basin",
+  "Rueda del ratón, doble clic o pellizco para acercar; arrastra para moverte.": "Mouse wheel, double-click or pinch to zoom in; drag to move around.",
+  "Presa existente": "Existing dam",
+  "Concesión o derecho construido en el escenario": "Concession or right built in the scenario",
+  "Quitada o sin construir (clic para ponerla)": "Removed or not built (click to add it)",
+  "Barrera nueva (clic para borrarla)": "New barrier (click to delete it)",
+  "Qué barrera pesa más": "Which barrier matters most",
+  "Puntos de DCI del Marañón que se ganan si se quita cada barrera activa, una a la vez. Al pasar el cursor por una barrera o un río ves también el cambio del PCI.": "Marañón DCI points gained by removing each active barrier, one at a time. Hover over a barrier or a river to also see the change in the PCI.",
+  "Ubicación del ámbito en el Perú": "Location of the study area in Peru",
+  "Cómo se calcula": "How it is calculated",
+  "Red": "Network",
+  "Ríos HydroRIVERS de 5 m³/s o más de la cuenca del Marañón, con el Huallaga y los aportes de Ecuador: 29 363 km en 1 729 eslabones entre confluencias y barreras. Cada barrera es impasable. El mapa se recorta al ámbito ANA del Marañón, como el explorador del caso: los ríos de Ecuador y sus 7 presas existentes quedan fuera del dibujo, pero cuentan en el DCI, el PCI y el ranking, donde llevan la nota «fuera del mapa».": "HydroRIVERS rivers of 5 m³/s or more in the Marañón basin, with the Huallaga and the inflows from Ecuador: 29,363 km in 1,729 links between confluences and barriers. Every barrier is impassable. The map is clipped to the ANA Marañón study area, as in the case explorer. The rivers of Ecuador and their 7 existing dams are not drawn, but they count in the DCI, the PCI and the ranking, where they carry the note “outside the map”.",
+  "Probabilidad de que dos puntos de la red estén conectados sin cruzar una barrera (Cote et al. 2009), de 0 a 100. «Unido a la salida» es la parte de la red conectada con la desembocadura, la que importa a los peces que bajan y suben todo el río.": "Probability that two points of the network are connected without crossing a barrier (Cote et al. 2009), from 0 to 100. “Linked to the outlet” is the part of the network connected to the outlet, which matters to fish that travel up and down the whole river.",
+  "Probabilidad de conectividad (Saura y Pascual-Hortal 2007) en su versión de riverconn (Baldan et al. 2022): dos tramos cuentan como conectados si no hay barreras entre ellos, con una probabilidad que cae con la distancia (exponencial). Cada tramo pesa por su largo y por su hábitat para un pez de tierras bajas, exp(−0,001 × altitud), la función del tutorial de riverconn. Se muestra como % del PCI de la misma red sin barreras.": "Probability of connectivity (Saura and Pascual-Hortal 2007) in its riverconn version (Baldan et al. 2022). Two reaches count as connected if there are no barriers between them, with a probability that decays exponentially with distance. Each reach is weighted by its length and by its habitat for a lowland fish, exp(−0.001 × elevation), the function from the riverconn tutorial. It is shown as a % of the PCI of the same network without barriers.",
+  "Los resultados coinciden con riverconn 0.3.31 en R, con una corrección: en esa versión, la distancia entre eslabones vecinos tomaba solo el largo del eslabón de aguas arriba y no el promedio de los dos. Ejes de los derechos aproximados (MINEM). Un derecho de generación no es una presa construida.": "The results match riverconn 0.3.31 in R, with one correction. In that version, the distance between neighbouring links took only the length of the upstream link and not the average of the two. Dam axes of the rights are approximate (MINEM). A generation right is not a built dam.",
+  "Baldan, D. et al. 2022, «Introducing riverconn: an R package to assess river connectivity indices», Environmental Modelling & Software, doi:10.1016/j.envsoft.2022.105470.": "Baldan, D. et al. 2022, “Introducing riverconn: an R package to assess river connectivity indices”, Environmental Modelling & Software, doi:10.1016/j.envsoft.2022.105470.",
+  "Ríos: Grill et al. 2019 (CC BY 4.0) sobre HydroRIVERS (Lehner y Grill 2013). Presas: Global Dam Watch v1.0 (CC BY 4.0). Derechos: MINEM (ODC-By). Relieve: Copernicus GLO-30.": "Rivers: Grill et al. 2019 (CC BY 4.0) on HydroRIVERS (Lehner and Grill 2013). Dams: Global Dam Watch v1.0 (CC BY 4.0). Rights: MINEM (ODC-By). Terrain: Copernicus GLO-30.",
+  "Contorno del Perú del mapa de ubicación: Natural Earth (dominio público).": "Outline of Peru in the location map: Natural Earth (public domain).",
+  "Elaboración: M&T. Mapas & Teledetección · Modelos & Tendencias.": "Prepared by: M&T.",
+  // textos que arma el JS
+  "Quita una presa": "Remove a dam",
+  "Presas existentes": "Existing dams",
+  "Concesiones definitivas": "Definitive concessions",
+  "Otros derechos": "Other rights",
+  "Barreras nuevas": "New barriers",
+  "Toda la red libre, para ver el máximo posible.": "The whole network free of barriers, to see the maximum possible.",
+  "Las presas que ya existen en la red, en el Perú y en Ecuador.": "The dams that already exist on the network, in Peru and in Ecuador.",
+  "Con las concesiones definitivas": "With the definitive concessions",
+  "Presas existentes más las concesiones definitivas del MINEM.": "Existing dams plus the MINEM definitive concessions.",
+  "Con todos los derechos": "With all the rights",
+  "Presas existentes más todos los derechos de generación en la red.": "Existing dams plus all generation rights on the network.",
+  "Concesión definitiva": "Definitive concession",
+  "Otro derecho": "Other right",
+  "Haz clic en un río del mapa para poner una.": "Click a river on the map to place one.",
+  "No hay barreras activas en la red.": "There are no active barriers on the network.",
+  "DCI del Marañón": "Marañón DCI",
+  "DCI del Huallaga": "Huallaga DCI",
+  "Red unida a la salida": "Network linked to the outlet",
+  "PCI del Marañón · % sin barreras": "Marañón PCI · % of barrier-free",
+  "PCI del Huallaga · % sin barreras": "Huallaga PCI · % of barrier-free",
+  "Barreras activas": "Active barriers",
+  "Hábitat de tierras bajas al alcance, km equivalentes": "Lowland habitat within reach, equivalent km",
+  "Conexión con la desembocadura": "Connection to the outlet",
+  "Aislado": "Isolated",
+  "Ecuador, fuera del mapa": "Ecuador, outside the map",
+  "En verde azulado, los ríos unidos a la desembocadura; en ocre, los que quedan aislados detrás de una barrera.": "In blue-green, the rivers linked to the outlet; in ochre, those left isolated behind a barrier.",
+  // nombres generados a partir de los datos (datos.json no cambia)
+  "Presa sin nombre (Ecuador)": "Unnamed dam (Ecuador)",
+  "Marañón (presa GDW)": "Marañón (GDW dam)",
+};
+const T = s => EN ? (I18N[s] ?? s) : s;
+const nom = b => T(b.nombre);  // nombre de una barrera para mostrar; los nombres propios no cambian
+const PCT = EN ? "%" : " %";
+if (EN) {
+  document.title = T(document.title);
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), nodos = [];
+  while (tw.nextNode()) nodos.push(tw.currentNode);
+  for (const n of nodos) {
+    if (n.parentNode && n.parentNode.nodeName === "SCRIPT") continue;
+    const t = n.nodeValue.trim();
+    if (t && I18N[t] != null) n.nodeValue = n.nodeValue.replace(t, () => I18N[t]);
+  }
+  document.querySelectorAll("[aria-label],[title],[alt],[placeholder]").forEach(el => {
+    for (const a of ["aria-label", "title", "alt", "placeholder"]) {
+      const v = el.getAttribute(a), t = v && v.trim(); if (t && I18N[t] != null) el.setAttribute(a, I18N[t]);
+    }
+  });
+}
+function fmt(v, d = 0, signo = false) {
+  if (v == null || !isFinite(v)) return EN ? "n/a" : "s/d";
+  const neg = v < 0 && Math.abs(v) >= 0.5 * 10 ** -d, a = Math.abs(v).toFixed(d).split(".");
+  a[0] = a[0].replace(/\B(?=(\d{3})+(?!\d))/g, EN ? "," : " ");
+  return (neg ? "−" : signo && v > 0 ? "+" : "") + a.join(EN ? "." : ",");
+}
+const SEQ = ["#e8f7f5", "#b1e7e2", "#8ad4cd", "#56bfb6", "#04a69d", "#008a82", "#006c66", "#02524d", "#0a3835"];
+function lerp(stops, t) {
+  t = Math.max(0, Math.min(1, t)) * (stops.length - 1);
+  const i = Math.min(Math.floor(t), stops.length - 2), f = t - i, h = s => [1, 3, 5].map(k => parseInt(s.slice(k, k + 2), 16));
+  const a = h(stops[i]), b = h(stops[i + 1]);
+  return `rgb(${a.map((x, k) => Math.round(x + (b[k] - x) * f)).join(",")})`;
+}
+
+// Núcleo con barreras nuevas: cada barrera nueva {id, esl, f} corta el eslabón esl en la fracción f
+// (0 = extremo aguas arriba, 1 = aguas abajo). La pieza de aguas abajo conserva el índice original
+// (y su arista al padre, con su barrera de base si la tiene); las piezas de aguas arriba son nodos nuevos;
+// los afluentes del eslabón cuelgan de la pieza más alta.
+function construir(D, nuevas) {
+  const idx = new Map(D.nodos.map((n, i) => [n.n, i]));
+  const N0 = D.nodos.length, L = [], padre = [], bar = [], Q = [], hijos = [], orig = [], f0 = [], f1 = [];
+  D.nodos.forEach((n, i) => { L.push(n.l); Q.push(n.q); padre.push(n.p != null ? idx.get(n.p) : -1); bar.push(n.p != null ? n.b : null); orig.push(i); f0.push(0); f1.push(1); });
+  const porEsl = new Map();
+  for (const b of nuevas) { const i = idx.get(b.esl); if (!porEsl.has(i)) porEsl.set(i, []); porEsl.get(i).push(b); }
+  const tope = new Map();  // eslabón original -> pieza más alta (de la que cuelgan sus afluentes)
+  for (const [i, bs] of porEsl) {
+    bs.sort((a, b) => b.f - a.f);  // de aguas abajo hacia arriba
+    const Lt = L[i]; let abajo = i, fInf = 1;
+    f0[i] = bs[0].f; L[i] = Lt * (1 - bs[0].f);
+    bs.forEach((b, k) => {
+      const fSup = k + 1 < bs.length ? bs[k + 1].f : 0, v = L.length;
+      L.push(Lt * (b.f - fSup)); Q.push(Q[i]); padre.push(abajo); bar.push(b.id); orig.push(i); f0.push(fSup); f1.push(b.f);
+      abajo = v; fInf = b.f;
+    });
+    tope.set(i, abajo);
+  }
+  const N = L.length; for (let v = 0; v < N; v++) hijos.push([]);
+  for (let v = 0; v < N; v++) {
+    let p = padre[v]; if (p < 0) continue;
+    if (v < N0 && tope.has(p)) p = padre[v] = tope.get(p);  // afluente original: cuelga de la pieza más alta
+    hijos[p].push(v);
+  }
+  const SAL = idx.get(D.salida), HUA = idx.get(D.esl_hua);
+  const orden = [SAL]; for (let k = 0; k < orden.length; k++) for (const h of hijos[orden[k]]) orden.push(h);
+  const enHua = new Uint8Array(N); { const p = [HUA]; while (p.length) { const v = p.pop(); enHua[v] = 1; p.push(...hijos[v]); } }
+  const Lf = Float64Array.from(L);
+  return { N, N0, L: Lf, Q, padre, hijos, bar, orig, f0, f1, SAL, HUA, orden, enHua, LT: Lf.reduce((a, b) => a + b, 0), idx };
+}
+function segmentos(R, act) {
+  const seg = new Int32Array(R.N); let k = 0;
+  for (const v of R.orden) if (v !== R.SAL) seg[v] = (R.bar[v] && act.has(R.bar[v])) ? ++k : seg[R.padre[v]];
+  return seg;
+}
+function dci(R, seg, soloHua) {
+  const suma = new Map(); let tot = 0;
+  for (let v = 0; v < R.N; v++) { if (soloHua && !R.enHua[v]) continue; suma.set(seg[v], (suma.get(seg[v]) || 0) + R.L[v]); tot += R.L[v]; }
+  let s2 = 0; for (const x of suma.values()) s2 += (x / tot) ** 2;
+  return { pot: 100 * s2, dia: 100 * suma.get(soloHua ? seg[R.HUA] : seg[R.SAL]) / tot };
+}
+function iic(R, seg, umbral) {
+  const km = new Float64Array(R.N), dist = new Float64Array(R.N).fill(-1), vis = [];
+  for (let i = 0; i < R.N; i++) {
+    const cola = [i]; dist[i] = 0; vis.length = 0; vis.push(i); let s = 0;
+    for (let q = 0; q < cola.length; q++) {
+      const v = cola[q]; s += R.L[v];
+      const vec = R.padre[v] >= 0 ? [R.padre[v], ...R.hijos[v]] : R.hijos[v];
+      for (const w of vec) {
+        if (dist[w] >= 0 || seg[w] !== seg[v]) continue;
+        const d = dist[v] + (R.L[v] + R.L[w]) / 2;
+        if (d <= umbral) { dist[w] = d; cola.push(w); vis.push(w); }
+      }
+    }
+    km[i] = s; for (const v of vis) dist[v] = -1;
+  }
+  return km;
+}
+// PCI (Saura y Pascual-Hortal 2007) como riverconn: I_ij = c_ij · p^d_ij, pesos w = L · exp(-0,001 · altitud).
+// Devuelve por eslabón Σ_j I_ij w_j (hábitat al alcance) y el índice de cuenca Σ_i Σ_j w_i w_j I_ij / W².
+function pesos(R, D) { const w = new Float64Array(R.N); for (let v = 0; v < R.N; v++) w[v] = R.L[v] * Math.exp(-0.001 * D.nodos[R.orig[v]].a); return w; }
+function pci(R, seg, w, p, soloHua) {
+  const lp = Math.log(p), corte = Math.log(1e-9) / lp, al = new Float64Array(R.N), dist = new Float64Array(R.N).fill(-1), vis = [];
+  let W = 0, s2 = 0;
+  for (let v = 0; v < R.N; v++) if (!soloHua || R.enHua[v]) W += w[v];
+  for (let i = 0; i < R.N; i++) {
+    if (soloHua && !R.enHua[i]) continue;
+    const cola = [i]; dist[i] = 0; vis.length = 0; vis.push(i); let s = 0;
+    for (let q = 0; q < cola.length; q++) {
+      const v = cola[q]; s += w[v] * Math.exp(lp * dist[v]);
+      const vec = R.padre[v] >= 0 ? [R.padre[v], ...R.hijos[v]] : R.hijos[v];
+      for (const x of vec) {
+        if (dist[x] >= 0 || seg[x] !== seg[v] || (soloHua && !R.enHua[x])) continue;
+        const d = dist[v] + (R.L[v] + R.L[x]) / 2;
+        if (d <= corte) { dist[x] = d; cola.push(x); vis.push(x); }
+      }
+    }
+    al[i] = s; s2 += w[i] * s; for (const v of vis) dist[v] = -1;
+  }
+  return { al, indice: s2 / (W * W), W };
+}
+
+
+
+// ---------- geometría: largo acumulado de cada eslabón (px del mapa base) ----------
+const GEO = {};
+for (const [n, pts] of Object.entries(D.geo)) {
+  const ac = [0]; for (let i = 1; i < pts.length; i++) ac.push(ac[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  GEO[n] = { pts, ac, tot: ac[ac.length - 1] || 1 };
+}
+function tramoGeo(g, a, b) {  // sub-polilínea entre las fracciones a y b
+  const A = a * g.tot, Bf = b * g.tot, out = [];
+  const en = s => { for (let i = 1; i < g.pts.length; i++) if (g.ac[i] >= s) { const t = (s - g.ac[i - 1]) / ((g.ac[i] - g.ac[i - 1]) || 1); return [i, [g.pts[i - 1][0] + t * (g.pts[i][0] - g.pts[i - 1][0]), g.pts[i - 1][1] + t * (g.pts[i][1] - g.pts[i - 1][1])]]; } return [g.pts.length - 1, g.pts[g.pts.length - 1]]; };
+  const [ia, pa] = en(A), [ib, pb] = en(Bf);
+  out.push(pa); for (let i = ia; i < ib; i++) out.push(g.pts[i]); out.push(pb);
+  return out;
+}
+
+// ---------- estado ----------
+const B = D.barreras, porId = Object.fromEntries(B.map(b => [b.id_barrier, b]));
+const GRUPOS = { existente: T("Presas existentes"), definitiva: T("Concesiones definitivas"), otro: T("Otros derechos"), nueva: T("Barreras nuevas") };
+const BASES = {
+  ninguna: ["Sin barreras", "Toda la red libre, para ver el máximo posible."].map(T),
+  E1: ["Hoy", "Las presas que ya existen en la red, en el Perú y en Ecuador."].map(T),
+  E2: ["Con las concesiones definitivas", "Presas existentes más las concesiones definitivas del MINEM."].map(T),
+  E3: ["Con todos los derechos", "Presas existentes más todos los derechos de generación en la red."].map(T),
+};
+const deBase = b => new Set(B.filter(x => b === "E1" ? x.grupo === "existente" : b === "E2" ? x.grupo !== "otro" : b === "E3").map(x => x.id_barrier));
+const st = { base: "E1", act: deBase("E1"), capa: "pci", umbral: 200, nuevas: [], n: 0 };
+const Pd = () => 0.5 ** (1 / st.umbral);  // probabilidad de recorrer 1 km; la mitad a «umbral» km
+const R0 = construir(D, []);
+const W0 = pesos(R0, D), cache = new Map();
+function refs() {  // PCI sin barreras y de hoy, para la distancia elegida
+  if (!cache.has(st.umbral)) {
+    const nada = segmentos(R0, new Set()), hoy = segmentos(R0, deBase("E1")), p = Pd();
+    const sm = pci(R0, nada, W0, p, false).indice, sh = pci(R0, nada, W0, p, true).indice;
+    cache.set(st.umbral, { sm, sh, hm: 100 * pci(R0, hoy, W0, p, false).indice / sm, hh: 100 * pci(R0, hoy, W0, p, true).indice / sh });
+  }
+  return cache.get(st.umbral);
+}
+const REF = (() => { const s = segmentos(R0, deBase("E1")); return { m: dci(R0, s, false), h: dci(R0, s, true) }; })();
+const todas = () => [...B, ...st.nuevas];
+const info = id => porId[id] || st.nuevas.find(n => n.id_barrier === id);
+let R = R0, calc = null;
+function recalcular() {
+  R = construir(D, st.nuevas.map(n => ({ id: n.id_barrier, esl: n.esl, f: n.f })));
+  const seg = segmentos(R, st.act), m = dci(R, seg, false), h = dci(R, seg, true), w = pesos(R, D), rf = refs();
+  const pm = pci(R, seg, w, Pd(), false), ph = pci(R, seg, w, Pd(), true);
+  const gan = [...st.act].map(id => { const s = new Set(st.act); s.delete(id); return { id, d: dci(R, segmentos(R, s), false).pot - m.pot }; }).sort((a, b) => b.d - a.d);
+  calc = { seg, w, al: pm.al, m, h, gan, pm: 100 * pm.indice / rf.sm, ph: 100 * ph.indice / rf.sh };
+}
+function efecto(nuevas, act) {  // cambio de DCI y de PCI (puntos de %) frente a lo que muestra la app
+  const Rx = construir(D, nuevas.map(n => ({ id: n.id_barrier || n.id, esl: n.esl, f: n.f }))), s = segmentos(Rx, act);
+  return { dci: dci(Rx, s, false).pot - calc.m.pot, pci: 100 * pci(Rx, s, pesos(Rx, D), Pd(), false).indice / refs().sm - calc.pm };
+}
+const txtEf = e => `DCI ${fmt(e.dci, 1, true)}, PCI ${fmt(e.pci, 1, true)}`;
+
+// ---------- panel ----------
+function lista() {
+  $("#lista").innerHTML = Object.entries(GRUPOS).map(([g, t]) => {
+    const xs = todas().filter(b => b.grupo === g).sort((a, b) => (b.mw || 0) - (a.mw || 0) || a.nombre.localeCompare(b.nombre));
+    if (!xs.length) return g === "nueva" ? `<div class="grupo"><b>${t}</b><p class="ayuda" style="margin:0">${T("Haz clic en un río del mapa para poner una.")}</p></div>` : "";
+    const on = xs.filter(b => st.act.has(b.id_barrier)).length;
+    return `<div class="grupo"><label class="item cab"><input type="checkbox" data-grupo="${g}" ${on === xs.length ? "checked" : ""} ${on > 0 && on < xs.length ? 'data-mixto="1"' : ""}>
+      <b>${t}</b><em>${on}/${xs.length}</em></label>
+      ${xs.map(b => `<label class="item"><input type="checkbox" data-id="${b.id_barrier}" ${st.act.has(b.id_barrier) ? "checked" : ""}>
+      <span>${b.fuera ? nombreVisible(b) : nom(b)}</span>${g === "nueva" ? `<button type="button" class="borrar" data-borrar="${b.id_barrier}" aria-label="${EN ? "Delete" : "Borrar"} ${nom(b)}">×</button>` :
+        `<em>${b.mw >= 1 ? fmt(b.mw) + " MW" : b.pais === "Ecuador" ? (b.fuera ? "" : "Ecuador") : ""}</em>`}</label>`).join("")}</div>`;
+  }).join("");
+  $("#lista").querySelectorAll("input[data-id]").forEach(i => i.onchange = () => alternar(i.dataset.id));
+  $("#lista").querySelectorAll("input[data-grupo]").forEach(i => {
+    if (i.dataset.mixto) i.indeterminate = true;
+    i.onchange = () => { todas().filter(b => b.grupo === i.dataset.grupo).forEach(b => i.checked ? st.act.add(b.id_barrier) : st.act.delete(b.id_barrier)); actualizar(); };
+  });
+  $("#lista").querySelectorAll("[data-borrar]").forEach(x => x.onclick = ev => { ev.preventDefault(); borrar(x.dataset.borrar); });
+}
+function alternar(id) { st.act.has(id) ? st.act.delete(id) : st.act.add(id); actualizar(); }
+function borrar(id) { st.nuevas = st.nuevas.filter(n => n.id_barrier !== id); st.act.delete(id); actualizar(); }
+function poner(esl, f, xy) {
+  const q = D.nodos[R0.idx.get(esl)].q, id = "N" + (++st.n);
+  st.nuevas.push({ id_barrier: id, grupo: "nueva", nombre: EN ? `New barrier ${st.n} · ${fmt(q)} m³/s river` : `Barrera nueva ${st.n} · río de ${fmt(q)} m³/s`, esl, f, xy, mw: 0 });
+  st.act.add(id); actualizar();
+}
+function kpis() {
+  const c = calc, dif = (v, r, d = 1) => { const x = v - r; return Math.abs(x) < 0.05 ? `<span class="dif">${EN ? "same as today" : "igual que hoy"}</span>` : `<span class="dif ${x > 0 ? "sube" : "baja"}">${fmt(x, d, true)} ${EN ? "compared with today" : "frente a hoy"}</span>`; };
+  $("#kpis").innerHTML = [
+    ["DCI del Marañón", fmt(c.m.pot, 1), dif(c.m.pot, REF.m.pot)],
+    ["DCI del Huallaga", fmt(c.h.pot, 1), dif(c.h.pot, REF.h.pot)],
+    ["Red unida a la salida", fmt(c.m.dia, 1) + PCT, dif(c.m.dia, REF.m.dia)],
+    ["PCI del Marañón · % sin barreras", fmt(c.pm, 1) + PCT, dif(c.pm, refs().hm)],
+    ["PCI del Huallaga · % sin barreras", fmt(c.ph, 1) + PCT, dif(c.ph, refs().hh)],
+    ["Barreras activas", String(st.act.size), `<span class="dif">${EN ? `of ${todas().length} on the network` : `de ${todas().length} en la red`}</span>`],
+  ].map(([k, v, d]) => `<div class="kpi"><span class="k">${T(k)}</span><span class="v">${v}</span>${d}</div>`).join("");
+}
+function textos() {
+  const base = deBase(st.base);
+  const q = [...base].filter(x => !st.act.has(x)).map(x => nom(info(x)));
+  const p = [...st.act].filter(x => !base.has(x) && porId[x]).map(x => nom(info(x)));
+  const nv = st.nuevas.filter(n => st.act.has(n.id_barrier)).length, cambio = q.length + p.length + nv;
+  $("#tit").textContent = BASES[st.base][0] + (cambio ? ` · ${cambio} ${EN ? (cambio === 1 ? "change" : "changes") : cambio === 1 ? "cambio" : "cambios"}` : "");
+  const partes = [];
+  const lst = xs => EN ? (xs.length > 4 ? xs.length + " barriers" : xs.join(", ")) : (xs.length > 4 ? xs.length + " barreras" : xs.join(", "));
+  if (q.length) partes.push(`${EN ? "You removed" : "Quitaste"} ${lst(q)}.`);
+  if (p.length) partes.push(`${EN ? "You added" : "Agregaste"} ${lst(p)}.`);
+  if (nv) partes.push(EN ? `${nv === 1 ? "You placed 1 new barrier" : `You placed ${nv} new barriers`}.` : `${nv === 1 ? "Pusiste 1 barrera nueva" : `Pusiste ${nv} barreras nuevas`}.`);
+  partes.push(EN ? (st.capa === "pci" ? `The colour shows how much lowland habitat a fish can reach from each river reach, with a probability of moving that halves every ${fmt(st.umbral)} km and without crossing barriers.` :
+    T("En verde azulado, los ríos unidos a la desembocadura; en ocre, los que quedan aislados detrás de una barrera.")) : st.capa === "pci" ? `El color muestra cuánto hábitat de tierras bajas tiene al alcance un pez desde cada tramo, con una probabilidad de moverse que cae a la mitad cada ${fmt(st.umbral)} km y sin cruzar barreras.` :
+    "En verde azulado, los ríos unidos a la desembocadura; en ocre, los que quedan aislados detrás de una barrera.");
+  $("#lead").textContent = partes.join(" ");
+  $("#base-ayuda").textContent = BASES[st.base][1];
+  $("#umbral-v").textContent = fmt(st.umbral) + " km";
+}
+function ranking() {
+  const top = calc.gan.filter(g => g.d > 0.005).slice(0, 8), mx = top.length ? top[0].d : 1;
+  $("#ranking").innerHTML = top.length ? top.map(g => `<button type="button" class="rk" data-id="${g.id}"><span>${info(g.id).fuera ? nombreVisible(info(g.id)) : nom(info(g.id)).split(" · ")[0]}</span>
+    <i style="width:${(100 * g.d / mx).toFixed(0)}%"></i><em>${fmt(g.d, 1, true)}</em></button>`).join("") : `<p class="ayuda">${T("No hay barreras activas en la red.")}</p>`;
+  $("#ranking").querySelectorAll(".rk").forEach(b => b.onclick = () => alternar(b.dataset.id));
+}
+
+// ---------- mapa ----------
+const cv = $("#mapa"), tip = $("#tip"), M = D.mapa, BASE = new Image();
+// recorte al ámbito ANA del Marañón, igual que el relieve del explorador: lo de fuera no se dibuja ni se puede tocar,
+// pero sigue en el cálculo (los ríos de Ecuador y sus presas)
+const AMB = new Path2D();
+(M.ambito || []).forEach(r => { r.forEach(([x, y], n) => n ? AMB.lineTo(x, y) : AMB.moveTo(x, y)); AMB.closePath(); });
+const CTX0 = document.createElement("canvas").getContext("2d");
+const dentro = xy => !M.ambito || CTX0.isPointInPath(AMB, xy[0], xy[1], "evenodd");
+B.forEach(b => { b.fuera = !dentro(b.xy); });
+// presas de Ecuador fuera del recorte: nombre y, debajo, la nota
+const nombreVisible = b => b.fuera ? nom(b).replace(/ \(Ecuador\)$/, "") + `<small class="fuera">${T("Ecuador, fuera del mapa")}</small>` : nom(b);
+BASE.onload = () => dibujar(); BASE.src = M.png;
+let pts = [], K = 1;
+const VW = { s: 1, x: 0, y: 0 };  // vista: escala y desplazamiento en px de pantalla
+let Wc = 0, Hc = 0;
+function dibujar() {
+  const W = cv.clientWidth; if (!W) return;
+  const k = K = W / M.ancho, H = Math.round(M.alto * k), dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px";
+  Wc = W; Hc = H; limitar();
+  const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  c.setTransform(dpr * VW.s, 0, 0, dpr * VW.s, dpr * VW.x, dpr * VW.y);
+  const u = 1 / Math.pow(VW.s, 0.85);  // símbolos y rótulos casi del mismo tamaño en pantalla al acercar
+  const oscuro = document.documentElement.dataset.theme === "dark" || (matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light");
+  if (BASE.complete && BASE.naturalWidth) { c.globalAlpha = oscuro ? 0.32 : 1; c.drawImage(BASE, 0, 0, W, H); c.globalAlpha = 1; }
+  c.lineJoin = c.lineCap = "round";
+  const tr = l => { c.beginPath(); l.forEach(([x, y], n) => n ? c.lineTo(x * k, y * k) : c.moveTo(x * k, y * k)); c.stroke(); };
+  c.setLineDash([4 * u, 3 * u]); c.strokeStyle = css("--ink6"); c.lineWidth = u; M.huallaga.forEach(tr); c.setLineDash([]);
+  const esc = Math.max(0.8, W / 620), salSeg = calc.seg[R.SAL], kmMax = Math.max(...calc.al);
+  c.save(); if (M.ambito) { c.scale(k, k); c.clip(AMB, "evenodd"); c.scale(1 / k, 1 / k); }
+  const ord = [...Array(R.N).keys()].sort((a, b) => R.Q[a] - R.Q[b]);
+  for (const v of ord) {
+    const g = GEO[D.nodos[R.orig[v]].n]; if (!g) continue;
+    c.strokeStyle = st.capa === "pci" ? lerp(SEQ, Math.sqrt(calc.al[v] / Math.max(kmMax, 1e-9))) : css(calc.seg[v] === salSeg ? "--libre" : "--corte");
+    c.lineWidth = (0.5 + 0.75 * Math.log10(Math.max(R.Q[v], 5) / 5)) * esc * Math.pow(VW.s, 0.35) / VW.s;
+    tr(R.f0[v] === 0 && R.f1[v] === 1 ? g.pts : tramoGeo(g, R.f0[v], R.f1[v]));
+  }
+  c.restore();
+  pts = [];
+  todas().filter(b => !b.fuera).sort((a, b) => (b.mw || 0) - (a.mw || 0)).forEach(b => {
+    const x = b.xy[0] * k, y = b.xy[1] * k, on = st.act.has(b.id_barrier);
+    let r;
+    c.save(); c.translate(x, y); c.scale(u, u); c.translate(-x, -y);
+    if (b.grupo === "nueva") {
+      r = 6.5; c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.lineTo(x - r, y); c.closePath();
+      if (on) { c.fillStyle = css("--aut"); c.fill(); c.strokeStyle = "#ffffff"; c.lineWidth = 1.5; c.stroke(); }
+      else { c.setLineDash([3, 2]); c.strokeStyle = css("--aut"); c.lineWidth = 1.4; c.stroke(); c.setLineDash([]); }
+    } else if (b.grupo === "existente") {
+      r = 6.5; c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + r * 0.95, y + r * 0.7); c.lineTo(x - r * 0.95, y + r * 0.7); c.closePath();
+      if (on) { c.fillStyle = "#132019"; c.fill(); c.strokeStyle = "#ffffff"; c.lineWidth = 1.3; c.stroke(); }
+      else { c.setLineDash([3, 2]); c.strokeStyle = css("--ink6"); c.lineWidth = 1.4; c.stroke(); c.setLineDash([]); }
+    } else {
+      r = 3.5 + Math.sqrt(Math.min(Math.max(b.mw, 4), 800)) * 0.42; c.beginPath(); c.arc(x, y, r, 0, 7);
+      if (on) { c.fillStyle = "#ffffff"; c.fill(); c.strokeStyle = css("--def"); c.lineWidth = 2.2; c.stroke(); }
+      else { c.setLineDash([3, 2]); c.strokeStyle = css("--ink6"); c.lineWidth = 1.3; c.stroke(); c.setLineDash([]); }
+    }
+    c.restore();
+    pts.push({ x: x * VW.s + VW.x, y: y * VW.s + VW.y, r: Math.max(r, 7), b });
+  });
+  const halo = (t, x, y, col) => { c.font = `600 ${12 * u}px ${css("--sans")}`; c.lineWidth = 3.5 * u; c.lineJoin = "round"; c.strokeStyle = css("--map-halo"); c.strokeText(t, x, y); c.fillStyle = col; c.fillText(t, x, y); };
+  B.filter(b => !b.fuera && ["Veracruz", "Chadín 2", "Chaglla", "Mazar"].includes(b.nombre)).forEach(b => {
+    const izq = b.nombre === "Veracruz"; c.textAlign = izq ? "right" : "left";
+    let x = b.xy[0] * k + (izq ? -14 : 14) * u; if (izq && x * VW.s + VW.x < 70) { c.textAlign = "left"; x = b.xy[0] * k + 14 * u; }
+    halo(b.nombre, x, b.xy[1] * k + (b.nombre === "Chadín 2" ? 9 : 4) * u, b.grupo === "existente" ? css("--map-label") : css("--def"));
+  });
+  if (st.capa === "pci") {
+    $("#ley-t").textContent = T("Hábitat de tierras bajas al alcance, km equivalentes");
+    $("#ley-barra").style.background = `linear-gradient(to right, ${SEQ.join(",")})`;
+    $("#ley-ticks").innerHTML = [0, 0.25, 1].map(t => `<span>${fmt(kmMax * t * t, 0)}</span>`).join("");
+  } else {
+    $("#ley-t").textContent = T("Conexión con la desembocadura");
+    $("#ley-barra").style.background = `linear-gradient(to right, var(--libre) 50%, var(--corte) 50%)`;
+    $("#ley-ticks").innerHTML = `<span>${T("Unido a la salida")}</span><span>${T("Aislado")}</span>`;
+  }
+}
+function cerca(ev) {
+  const r = cv.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+  let best = null, bd = 1e9; pts.forEach(p => { const d = Math.hypot(p.x - mx, p.y - my); if (d < p.r + 3 && d < bd) { bd = d; best = p; } });
+  if (best) return { tipo: "barrera", p: best, mx, my };
+  // río más cercano (en px del mapa base) a menos de 7 px de pantalla
+  const X = (mx - VW.x) / VW.s / K, Y = (my - VW.y) / VW.s / K, lim = 7 / (K * VW.s); let mej = null, md = lim;
+  for (const [n, g] of Object.entries(GEO)) {
+    for (let i = 1; i < g.pts.length; i++) {
+      const [ax, ay] = g.pts[i - 1], [bx, by] = g.pts[i], dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1;
+      const t = Math.max(0, Math.min(1, ((X - ax) * dx + (Y - ay) * dy) / l2)), px = ax + t * dx, py = ay + t * dy, d = Math.hypot(X - px, Y - py);
+      if (d < md && dentro([px, py])) { md = d; mej = { n, f: (g.ac[i - 1] + t * Math.sqrt(l2)) / g.tot, xy: [px, py] }; }
+    }
+  }
+  return mej ? { tipo: "rio", ...mej, mx, my } : { tipo: null, mx, my };
+}
+// ---------- acercar y mover ----------
+function limitar() {
+  VW.s = Math.min(16, Math.max(1, VW.s));
+  VW.x = Math.min(0, Math.max(Wc - Wc * VW.s, VW.x)); VW.y = Math.min(0, Math.max(Hc - Hc * VW.s, VW.y));
+}
+let pendiente = false;
+const redibujar = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; dibujar(); }); } };
+function zoom(f, mx, my) {  // escala por f alrededor del punto (mx, my) de la pantalla
+  const s0 = VW.s, s1 = Math.min(16, Math.max(1, s0 * f)); if (s1 === s0) return;
+  VW.x = mx - (mx - VW.x) * s1 / s0; VW.y = my - (my - VW.y) * s1 / s0; VW.s = s1; tip.hidden = true; redibujar();
+}
+cv.addEventListener("wheel", ev => {
+  ev.preventDefault(); const r = cv.getBoundingClientRect();
+  zoom(Math.exp(-ev.deltaY * (ev.deltaMode === 1 ? 0.05 : 0.0018)), ev.clientX - r.left, ev.clientY - r.top);
+}, { passive: false });
+const punteros = new Map(); let arrastre = null, movido = false, pinza = null;
+cv.addEventListener("pointerdown", ev => {
+  cv.setPointerCapture(ev.pointerId); punteros.set(ev.pointerId, [ev.clientX, ev.clientY]);
+  if (punteros.size === 1) { arrastre = { x: ev.clientX, y: ev.clientY, vx: VW.x, vy: VW.y }; movido = false; }
+  if (punteros.size === 2) { const [a, b] = [...punteros.values()]; pinza = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), s: VW.s }; movido = true; }
+});
+cv.addEventListener("pointermove", ev => {
+  if (!punteros.has(ev.pointerId)) return;
+  punteros.set(ev.pointerId, [ev.clientX, ev.clientY]);
+  if (pinza && punteros.size === 2) {
+    const [a, b] = [...punteros.values()], r = cv.getBoundingClientRect();
+    zoom(pinza.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinza.d / VW.s, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top);
+  } else if (arrastre) {
+    const dx = ev.clientX - arrastre.x, dy = ev.clientY - arrastre.y;
+    if (Math.hypot(dx, dy) > 4) movido = true;
+    if (movido && VW.s > 1) { VW.x = arrastre.vx + dx; VW.y = arrastre.vy + dy; tip.hidden = true; cv.style.cursor = "grabbing"; redibujar(); }
+  }
+});
+const soltar = ev => { punteros.delete(ev.pointerId); if (punteros.size < 2) pinza = null; if (!punteros.size) arrastre = null; };
+cv.addEventListener("pointerup", soltar); cv.addEventListener("pointercancel", soltar);
+cv.addEventListener("dblclick", ev => { ev.preventDefault(); const r = cv.getBoundingClientRect(); zoom(2, ev.clientX - r.left, ev.clientY - r.top); });
+$("#z-mas").onclick = () => zoom(1.6, Wc / 2, Hc / 2);
+$("#z-menos").onclick = () => zoom(1 / 1.6, Wc / 2, Hc / 2);
+$("#z-ini").onclick = () => { VW.s = 1; VW.x = VW.y = 0; redibujar(); };
+
+let ultimo = 0;
+cv.addEventListener("mousemove", ev => {
+  if (arrastre && movido) return;
+  const ahora = performance.now(); if (ahora - ultimo < 120) return; ultimo = ahora;
+  const h = cerca(ev); cv.style.cursor = h.tipo ? "pointer" : "default"; tip.hidden = !h.tipo; if (!h.tipo) return;
+  if (h.tipo === "barrera") {
+    const b = h.p.b, on = st.act.has(b.id_barrier);
+    if (b.grupo === "nueva") tip.textContent = `${nom(b)} · ${EN ? "click to delete it" : "clic para borrarla"}`;
+    else {
+      const s = new Set(st.act); on ? s.delete(b.id_barrier) : s.add(b.id_barrier);
+      const ef = efecto(st.nuevas, s);
+      const tipo = T({ existente: "Presa existente", definitiva: "Concesión definitiva", otro: "Otro derecho" }[b.grupo]);
+      const acc = EN ? `click to ${on ? "remove it" : "add it"}` : `clic para ${on ? "quitarla" : "ponerla"}`;
+      tip.textContent = `${nom(b)} · ${tipo}${b.mw >= 1 ? " · " + fmt(b.mw) + " MW" : ""} · ${acc}: ${txtEf(ef)}`;
+    }
+  } else {
+    const q = D.nodos[R0.idx.get(h.n)].q;
+    const alt = D.nodos[R0.idx.get(h.n)].a;
+    tip.textContent = `${EN ? `River of ${fmt(q)} m³/s at ${fmt(alt)} m · place a barrier here` : `Río de ${fmt(q)} m³/s a ${fmt(alt)} m · poner una barrera aquí`}: ${txtEf(efecto([...st.nuevas, { id: "_", esl: h.n, f: h.f }], new Set([...st.act, "_"])))}`;
+  }
+  tip.style.left = h.mx + "px"; tip.style.top = h.my + "px"; tip.classList.toggle("izq", h.mx > cv.clientWidth * 0.55);
+});
+cv.addEventListener("mouseleave", () => tip.hidden = true);
+cv.addEventListener("click", ev => {
+  if (movido) { movido = false; return; }  // fue un arrastre, no un clic
+  const h = cerca(ev);
+  if (h.tipo === "barrera") h.p.b.grupo === "nueva" ? borrar(h.p.b.id_barrier) : alternar(h.p.b.id_barrier);
+  else if (h.tipo === "rio") poner(h.n, Math.min(Math.max(h.f, 0.001), 0.999), h.xy);
+  tip.hidden = true;
+});
+
+function actualizar() { recalcular(); kpis(); textos(); ranking(); lista(); dibujar(); }
+document.querySelectorAll("input[name=base]").forEach(i => i.onchange = () => {
+  st.base = i.value; const nv = st.nuevas.filter(n => st.act.has(n.id_barrier)).map(n => n.id_barrier);
+  st.act = new Set([...deBase(i.value), ...nv]); actualizar();
+});
+document.querySelectorAll("input[name=capa]").forEach(i => i.onchange = () => { st.capa = i.value; textos(); dibujar(); });
+let tU; $("#umbral").oninput = ev => { st.umbral = +ev.target.value; $("#umbral-v").textContent = fmt(st.umbral) + " km"; clearTimeout(tU); tU = setTimeout(actualizar, 60); };
+$("#reset").onclick = () => { st.act = deBase(st.base); st.nuevas = []; st.n = 0; actualizar(); };
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(dibujar, 150); });
+window.addEventListener("temacambio", dibujar);
+actualizar();
+})();
+
+</script>

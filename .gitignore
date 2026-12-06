@@ -1,0 +1,17 @@
+# Datos crudos: se regeneran con scripts/descarga (pesan cientos de MB)
+datos/crudos/
+# Capas derivadas de la ANA (sin licencia publicada): las regenera scripts/descarga/descargar_ambito_ana.py
+datos/procesados/ambito_ana.gpkg
+datos/procesados/red_ffr_ambito_ana.gpkg
+# Salidas locales
+salidas/
+*.part
+__pycache__/
+*.pyc
+.venv/
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/
+renv/staging/
+.DS_Store

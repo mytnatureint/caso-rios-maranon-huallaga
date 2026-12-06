@@ -1,0 +1,12 @@
+{
+  "umbral_km": 200,
+  "largo_total_km": 29363.211,
+  "km_alcanzables_mediana": {
+    "E1": 1087.926,
+    "E2": 1067.897
+  },
+  "km_alcanzables_media_ponderada": {
+    "E1": 1131.7761,
+    "E2": 1086.5767
+  }
+}

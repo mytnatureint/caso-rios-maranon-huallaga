@@ -1,0 +1,65 @@
+tramo,grupo,indicador,valor,unidad
+Huallaga · Tingo María,1,caudal medio mes 01,750.5132258064516,m³/s
+Huallaga · Tingo María,1,caudal medio mes 02,894.1691071428572,m³/s
+Huallaga · Tingo María,1,caudal medio mes 03,893.6560193548387,m³/s
+Huallaga · Tingo María,1,caudal medio mes 04,697.7572428333333,m³/s
+Huallaga · Tingo María,1,caudal medio mes 05,388.79119806451615,m³/s
+Huallaga · Tingo María,1,caudal medio mes 06,269.88850966666666,m³/s
+Huallaga · Tingo María,1,caudal medio mes 07,184.37062661290324,m³/s
+Huallaga · Tingo María,1,caudal medio mes 08,141.78023096774194,m³/s
+Huallaga · Tingo María,1,caudal medio mes 09,170.52319016666667,m³/s
+Huallaga · Tingo María,1,caudal medio mes 10,343.5979612903226,m³/s
+Huallaga · Tingo María,1,caudal medio mes 11,502.57614266666667,m³/s
+Huallaga · Tingo María,1,caudal medio mes 12,637.6974877419354,m³/s
+Huallaga · Tingo María,2,mínimo 1 días,105.833515,m³/s
+Huallaga · Tingo María,2,máximo 1 días,1388.64,m³/s
+Huallaga · Tingo María,2,mínimo 3 días,106.64023833333377,m³/s
+Huallaga · Tingo María,2,máximo 3 días,1367.0366666666669,m³/s
+Huallaga · Tingo María,2,mínimo 7 días,108.231995,m³/s
+Huallaga · Tingo María,2,máximo 7 días,1282.4921428571429,m³/s
+Huallaga · Tingo María,2,mínimo 30 días,126.300941,m³/s
+Huallaga · Tingo María,2,máximo 30 días,1090.3273656666668,m³/s
+Huallaga · Tingo María,2,mínimo 90 días,174.43776094444445,m³/s
+Huallaga · Tingo María,2,máximo 90 días,913.4012834444445,m³/s
+Huallaga · Tingo María,2,índice de caudal base (mín. 7 días / media anual),0.2185143126955586,—
+Huallaga · Tingo María,3,día juliano del mínimo anual,237.5,día
+Huallaga · Tingo María,3,día juliano del máximo anual,58.5,día
+Huallaga · Tingo María,4,pulsos bajos por año,2.0,n
+Huallaga · Tingo María,4,duración media de pulsos bajos,48.707317073170735,días
+Huallaga · Tingo María,4,pulsos altos por año,3.0,n
+Huallaga · Tingo María,4,duración media de pulsos altos,24.666666666666668,días
+Huallaga · Tingo María,5,tasa de subida (mediana),12.742500000000014,m³/s/día
+Huallaga · Tingo María,5,tasa de bajada (mediana),-6.752500000000012,m³/s/día
+Huallaga · Tingo María,5,inversiones por año,58.5,n
+Marañón · zona de CH Chadín 2,1,caudal medio mes 01,510.14596774193546,m³/s
+Marañón · zona de CH Chadín 2,1,caudal medio mes 02,694.2176237684729,m³/s
+Marañón · zona de CH Chadín 2,1,caudal medio mes 03,896.6140161290323,m³/s
+Marañón · zona de CH Chadín 2,1,caudal medio mes 04,793.8416666666667,m³/s
+Marañón · zona de CH Chadín 2,1,caudal medio mes 05,422.793435483871,m³/s
+Marañón · zona de CH Chadín 2,1,caudal medio mes 06,203.17408333333333,m³/s
+Marañón · zona de CH Chadín 2,1,caudal medio mes 07,121.18514516129034,m³/s
+Marañón · zona de CH Chadín 2,1,caudal medio mes 08,79.14890322580645,m³/s
+Marañón · zona de CH Chadín 2,1,caudal medio mes 09,81.22309391666667,m³/s
+Marañón · zona de CH Chadín 2,1,caudal medio mes 10,209.1960483870968,m³/s
+Marañón · zona de CH Chadín 2,1,caudal medio mes 11,376.53211666666664,m³/s
+Marañón · zona de CH Chadín 2,1,caudal medio mes 12,465.33843548387097,m³/s
+Marañón · zona de CH Chadín 2,2,mínimo 1 días,56.437,m³/s
+Marañón · zona de CH Chadín 2,2,máximo 1 días,1302.49,m³/s
+Marañón · zona de CH Chadín 2,2,mínimo 3 días,56.67383333333318,m³/s
+Marañón · zona de CH Chadín 2,2,máximo 3 días,1285.893833333333,m³/s
+Marañón · zona de CH Chadín 2,2,mínimo 7 días,57.58207142857143,m³/s
+Marañón · zona de CH Chadín 2,2,máximo 7 días,1226.313642857143,m³/s
+Marañón · zona de CH Chadín 2,2,mínimo 30 días,65.50821666666667,m³/s
+Marañón · zona de CH Chadín 2,2,máximo 30 días,1072.7902333333334,m³/s
+Marañón · zona de CH Chadín 2,2,mínimo 90 días,88.60497222222222,m³/s
+Marañón · zona de CH Chadín 2,2,máximo 90 días,837.2541444444444,m³/s
+Marañón · zona de CH Chadín 2,2,índice de caudal base (mín. 7 días / media anual),0.14355813309794963,—
+Marañón · zona de CH Chadín 2,3,día juliano del mínimo anual,253.0,día
+Marañón · zona de CH Chadín 2,3,día juliano del máximo anual,84.5,día
+Marañón · zona de CH Chadín 2,4,pulsos bajos por año,2.0,n
+Marañón · zona de CH Chadín 2,4,duración media de pulsos bajos,43.67391304347826,días
+Marañón · zona de CH Chadín 2,4,pulsos altos por año,3.0,n
+Marañón · zona de CH Chadín 2,4,duración media de pulsos altos,28.295774647887324,días
+Marañón · zona de CH Chadín 2,5,tasa de subida (mediana),11.408749999999998,m³/s/día
+Marañón · zona de CH Chadín 2,5,tasa de bajada (mediana),-7.0989999999999895,m³/s/día
+Marañón · zona de CH Chadín 2,5,inversiones por año,37.0,n

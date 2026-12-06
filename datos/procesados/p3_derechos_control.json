@@ -1,0 +1,153 @@
+{
+ "registros_nacionales": 598,
+ "poligonos_hidro_en_ambito": 68,
+ "derechos": 56,
+ "en_huallaga": 19,
+ "mw_total": 3522.8199999999997,
+ "por_tipo": {
+  "Autorizacion": {
+   "n": 20,
+   "mw": 48.93
+  },
+  "Concesion Definitiva": {
+   "n": 21,
+   "mw": 3470.1
+  },
+  "Informante": {
+   "n": 15,
+   "mw": 3.79
+  }
+ },
+ "en_tramite": [
+  "CH AYANUNGA"
+ ],
+ "definitivas_top7_pct_mw": 94.38344716290595,
+ "definitivas": [
+  {
+   "CONCESION": "CH VERACRUZ",
+   "POTENCIAIN": 730.0,
+   "en_huallaga": false,
+   "area_km2": 436.26
+  },
+  {
+   "CONCESION": "CH CHADÍN 2",
+   "POTENCIAIN": 600.0,
+   "en_huallaga": false,
+   "area_km2": 457.43
+  },
+  {
+   "CONCESION": "CH CHAGLLA  (2009)",
+   "POTENCIAIN": 456.0,
+   "en_huallaga": true,
+   "area_km2": 647.94
+  },
+  {
+   "CONCESION": "CH TINGO I, II Y III",
+   "POTENCIAIN": 406.0,
+   "en_huallaga": false,
+   "area_km2": 175.42
+  },
+  {
+   "CONCESION": "CH HUALLAGA I",
+   "POTENCIAIN": 392.0,
+   "en_huallaga": true,
+   "area_km2": 68.9
+  },
+  {
+   "CONCESION": "C.H. BELO HORIZONTE",
+   "POTENCIAIN": 389.2,
+   "en_huallaga": true,
+   "area_km2": 88.07
+  },
+  {
+   "CONCESION": "CH ALTO BIAVO 302 MW",
+   "POTENCIAIN": 302.0,
+   "en_huallaga": true,
+   "area_km2": 34.53
+  },
+  {
+   "CONCESION": "CH CATIVEN I Y II",
+   "POTENCIAIN": 29.03,
+   "en_huallaga": false,
+   "area_km2": 19.87
+  },
+  {
+   "CONCESION": "C.H. CENTAURO I-III  (PROYECTO)",
+   "POTENCIAIN": 25.0,
+   "en_huallaga": false,
+   "area_km2": 424.99
+  },
+  {
+   "CONCESION": "CH AYANUNGA",
+   "POTENCIAIN": 20.0,
+   "en_huallaga": true,
+   "area_km2": 5.13
+  },
+  {
+   "CONCESION": "CH KARPA",
+   "POTENCIAIN": 20.0,
+   "en_huallaga": false,
+   "area_km2": 20.64
+  },
+  {
+   "CONCESION": "CH POTRERO",
+   "POTENCIAIN": 19.9,
+   "en_huallaga": false,
+   "area_km2": 1.85
+  },
+  {
+   "CONCESION": "CH 08 DE AGOSTO",
+   "POTENCIAIN": 19.0,
+   "en_huallaga": true,
+   "area_km2": 5.15
+  },
+  {
+   "CONCESION": "CH SANTA LORENZA I",
+   "POTENCIAIN": 18.43,
+   "en_huallaga": true,
+   "area_km2": 1.24
+  },
+  {
+   "CONCESION": "C.H. MARAÑON",
+   "POTENCIAIN": 18.4,
+   "en_huallaga": false,
+   "area_km2": 0.93
+  },
+  {
+   "CONCESION": "CH PIAS 1",
+   "POTENCIAIN": 12.6,
+   "en_huallaga": false,
+   "area_km2": 0.36
+  },
+  {
+   "CONCESION": "C.H. NARANJOS II",
+   "POTENCIAIN": 6.4,
+   "en_huallaga": true,
+   "area_km2": 9.11
+  },
+  {
+   "CONCESION": "CH QUANDA",
+   "POTENCIAIN": 2.76,
+   "en_huallaga": false,
+   "area_km2": 0.58
+  },
+  {
+   "CONCESION": "CH CHACAMAYO",
+   "POTENCIAIN": 1.5,
+   "en_huallaga": false,
+   "area_km2": 0.33
+  },
+  {
+   "CONCESION": "CH CALASI (GORE HUANUCO)",
+   "POTENCIAIN": 1.0,
+   "en_huallaga": false,
+   "area_km2": 0.37
+  },
+  {
+   "CONCESION": "C.H. SAN JUAN (GORE HUÁNUCO)",
+   "POTENCIAIN": 0.88,
+   "en_huallaga": false,
+   "area_km2": 1.67
+  }
+ ]
+}

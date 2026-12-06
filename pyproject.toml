@@ -1,0 +1,23 @@
+[project]
+name = "caso-rios-maranon-huallaga"
+version = "1.0.0"
+description = "Caudal ecológico y conectividad de los ríos Marañón y Huallaga: descarga, pipeline, figuras y exploradores"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+  "numpy",
+  "pandas",
+  "scipy",
+  "matplotlib",
+  "geopandas",
+  "pyogrio",
+  "shapely",
+  "rasterio",
+  "xarray",
+  "netcdf4",
+  "pillow",
+  "requests",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,110 @@
+{
+ "tramos_red_hydrobasins": 54937,
+ "tramos_en_ambito_ana": 44070,
+ "area_ambito_km2": {
+  "Marañón": 298717.7921988635,
+  "Huallaga": 89893.33072804577
+ },
+ "largo_km_q10": {
+  "Marañón": {
+   "libre": 17423.964508996913,
+   "medio": 0.0,
+   "alterado": 0.0,
+   "bajo_presa": 2536.5636057715774
+  },
+  "Huallaga": {
+   "libre": 4814.7671469650195,
+   "medio": 0.0,
+   "alterado": 0.0,
+   "bajo_presa": 909.3327869761781
+  }
+ },
+ "km_aguas_abajo_de_presas": 2536.5636057715774,
+ "presas_gdw": [
+  {
+   "gdw_id": 7351,
+   "nombre": "Chaglla",
+   "pais": "Peru",
+   "anio": 2016,
+   "goid_tramo": 6398187
+  },
+  {
+   "gdw_id": 40581,
+   "nombre": null,
+   "pais": "Peru",
+   "anio": -99,
+   "goid_tramo": 6392837
+  },
+  {
+   "gdw_id": 40586,
+   "nombre": "Pias I",
+   "pais": "Peru",
+   "anio": -99,
+   "goid_tramo": 6301412
+  },
+  {
+   "gdw_id": 13103,
+   "nombre": null,
+   "pais": "Peru",
+   "anio": -99,
+   "goid_tramo": 6261198
+  },
+  {
+   "gdw_id": 30538,
+   "nombre": null,
+   "pais": "Peru",
+   "anio": 2001,
+   "goid_tramo": null
+  },
+  {
+   "gdw_id": 40476,
+   "nombre": null,
+   "pais": "Ecuador",
+   "anio": -99,
+   "goid_tramo": 5990337
+  },
+  {
+   "gdw_id": 12592,
+   "nombre": null,
+   "pais": "Ecuador",
+   "anio": -99,
+   "goid_tramo": 5945800
+  },
+  {
+   "gdw_id": 28465,
+   "nombre": null,
+   "pais": "Ecuador",
+   "anio": -99,
+   "goid_tramo": 5900004
+  },
+  {
+   "gdw_id": 6907,
+   "nombre": "Mazar",
+   "pais": "Ecuador",
+   "anio": 2011,
+   "goid_tramo": 5979939
+  },
+  {
+   "gdw_id": 5722,
+   "nombre": "Daniel Palacios",
+   "pais": "Ecuador",
+   "anio": 1982,
+   "goid_tramo": 5982148
+  },
+  {
+   "gdw_id": 40484,
+   "nombre": null,
+   "pais": "Ecuador",
+   "anio": 2012,
+   "goid_tramo": 5888926
+  },
+  {
+   "gdw_id": 40485,
+   "nombre": null,
+   "pais": "Ecuador",
+   "anio": 2006,
+   "goid_tramo": 5887629
+  }
+ ],
+ "presas_gdw_peru": 5
+}

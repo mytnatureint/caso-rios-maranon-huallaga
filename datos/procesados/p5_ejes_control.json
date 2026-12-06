@@ -1,0 +1,21 @@
+{
+ "derechos": 56,
+ "con_eje": 56,
+ "por_metodo": {
+  "fuera de la red: tramo más cercano a menos de 5 km": 31,
+  "tramo de mayor caudal dentro del polígono": 22,
+  "presa GDW existente dentro o junto al polígono": 3
+ },
+ "definitivas": 21,
+ "definitivas_con_eje": 21,
+ "definitivas_por_metodo": {
+  "tramo de mayor caudal dentro del polígono": 18,
+  "presa GDW existente dentro o junto al polígono": 3
+ },
+ "definitivas_con_presa_gdw": [
+  "CH CHAGLLA  (2009)",
+  "C.H. MARAÑON",
+  "CH PIAS 1"
+ ],
+ "dist_eje_poligono_km_max": 0.047217511307084445
+}

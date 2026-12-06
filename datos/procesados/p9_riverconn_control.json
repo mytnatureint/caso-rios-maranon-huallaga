@@ -1,0 +1,477 @@
+{
+  "q_min_m3s": 5,
+  "p_dispersion": 0.99654,
+  "km_mitad_dispersion": 200,
+  "tramos": 12141,
+  "eslabones": 1729,
+  "largo_km": 29363.211,
+  "largo_km_red_completa": 137564.735,
+  "barreras_en_red": {
+    "definitiva": 15,
+    "existente": 8,
+    "otro": 2
+  },
+  "barreras_fuera_por_umbral": [
+    {
+      "nombre": "Presa GDW 13103",
+      "grupo": "existente",
+      "q": 0.34
+    },
+    {
+      "nombre": "Presa GDW 40484",
+      "grupo": "existente",
+      "q": 0.94
+    },
+    {
+      "nombre": "Presa GDW 40485",
+      "grupo": "existente",
+      "q": 0.471
+    },
+    {
+      "nombre": "C.H. LEIMEBAMBA",
+      "grupo": "otro",
+      "q": 0.445
+    },
+    {
+      "nombre": "CH CATIVEN I Y II",
+      "grupo": "definitiva",
+      "q": 4.331
+    },
+    {
+      "nombre": "CH CHACAMAYO",
+      "grupo": "definitiva",
+      "q": 4.328
+    },
+    {
+      "nombre": "CH PALTIC",
+      "grupo": "otro",
+      "q": 3.822
+    },
+    {
+      "nombre": "CH QUANDA",
+      "grupo": "definitiva",
+      "q": 2.659
+    }
+  ],
+  "indices": [
+    {
+      "cuenca": "Marañón",
+      "escenario": "E1",
+      "eslabones": 1729,
+      "barreras": 8,
+      "largo_km": 29363.211,
+      "dci_largo": 90.944827,
+      "dci_caudal": 99.218979,
+      "dci_dispersion": 10.484528,
+      "dci_diadromo": 95.336253,
+      "pci": 0.134754,
+      "pci_pct_sin_barreras": 99.579097
+    },
+    {
+      "cuenca": "Marañón",
+      "escenario": "E2",
+      "eslabones": 1729,
+      "barreras": 23,
+      "largo_km": 29363.211,
+      "dci_largo": 78.017592,
+      "dci_caudal": 94.880153,
+      "dci_dispersion": 9.765917,
+      "dci_diadromo": 88.226458,
+      "pci": 0.131489,
+      "pci_pct_sin_barreras": 97.16624
+    },
+    {
+      "cuenca": "Marañón",
+      "escenario": "E3",
+      "eslabones": 1729,
+      "barreras": 25,
+      "largo_km": 29363.211,
+      "dci_largo": 77.980057,
+      "dci_caudal": 94.87954,
+      "dci_dispersion": 9.762214,
+      "dci_diadromo": 88.205217,
+      "pci": 0.131467,
+      "pci_pct_sin_barreras": 97.150301
+    },
+    {
+      "cuenca": "Huallaga",
+      "escenario": "E1",
+      "eslabones": 433,
+      "barreras": 1,
+      "largo_km": 6655.634,
+      "dci_largo": 88.311786,
+      "dci_caudal": 98.264028,
+      "dci_dispersion": 28.349563,
+      "dci_diadromo": 93.767446,
+      "pci": 0.328467,
+      "pci_pct_sin_barreras": 98.779765
+    },
+    {
+      "cuenca": "Huallaga",
+      "escenario": "E2",
+      "eslabones": 433,
+      "barreras": 8,
+      "largo_km": 6655.634,
+      "dci_largo": 74.285428,
+      "dci_caudal": 95.965856,
+      "dci_dispersion": 24.659778,
+      "dci_diadromo": 85.871774,
+      "pci": 0.299377,
+      "pci_pct_sin_barreras": 90.031453
+    },
+    {
+      "cuenca": "Huallaga",
+      "escenario": "E3",
+      "eslabones": 433,
+      "barreras": 9,
+      "largo_km": 6655.634,
+      "dci_largo": 74.124663,
+      "dci_caudal": 95.962497,
+      "dci_dispersion": 24.611713,
+      "dci_diadromo": 85.778064,
+      "pci": 0.299008,
+      "pci_pct_sin_barreras": 89.920331
+    }
+  ],
+  "prioridad": [
+    {
+      "nombre": "Presa GDW 28465",
+      "grupo": "existente",
+      "mw": 0,
+      "q": 195.394,
+      "d_dci_largo": 3.479702,
+      "d_dci_dispersion": 1.364654
+    },
+    {
+      "nombre": "CH ALTO BIAVO 302 MW",
+      "grupo": "definitiva",
+      "mw": 302,
+      "q": 252.322,
+      "d_dci_largo": 2.691792,
+      "d_dci_dispersion": 1.761301
+    },
+    {
+      "nombre": "CH TINGO I, II Y III",
+      "grupo": "definitiva",
+      "mw": 406,
+      "q": 114.356,
+      "d_dci_largo": 1.719839,
+      "d_dci_dispersion": 1.021761
+    },
+    {
+      "nombre": "CH VERACRUZ",
+      "grupo": "definitiva",
+      "mw": 730,
+      "q": 729.6,
+      "d_dci_largo": 1.50649,
+      "d_dci_dispersion": 0.948034
+    },
+    {
+      "nombre": "C.H. BELO HORIZONTE",
+      "grupo": "definitiva",
+      "mw": 389.2,
+      "q": 122.36,
+      "d_dci_largo": 0.889138,
+      "d_dci_dispersion": 0.42323
+    },
+    {
+      "nombre": "Presa GDW 40476",
+      "grupo": "existente",
+      "mw": 0,
+      "q": 20.297,
+      "d_dci_largo": 0.263212,
+      "d_dci_dispersion": 0.18906
+    },
+    {
+      "nombre": "Chaglla / CH CHAGLLA (2009)",
+      "grupo": "existente",
+      "mw": 456,
+      "q": 203.823,
+      "d_dci_largo": 0.215021,
+      "d_dci_dispersion": 0.102569
+    },
+    {
+      "nombre": "C.H. NARANJOS II",
+      "grupo": "definitiva",
+      "mw": 6.4,
+      "q": 9.933,
+      "d_dci_largo": 0.19338,
+      "d_dci_dispersion": 0.109821
+    },
+    {
+      "nombre": "Daniel Palacios",
+      "grupo": "existente",
+      "mw": 0,
+      "q": 104.593,
+      "d_dci_largo": 0.081096,
+      "d_dci_dispersion": 0.054915
+    },
+    {
+      "nombre": "CH CHADÍN 2",
+      "grupo": "definitiva",
+      "mw": 600,
+      "q": 649.389,
+      "d_dci_largo": 0.055586,
+      "d_dci_dispersion": 0.156649
+    },
+    {
+      "nombre": "C.H. GERA",
+      "grupo": "otro",
+      "mw": 6.38,
+      "q": 6.452,
+      "d_dci_largo": 0.048052,
+      "d_dci_dispersion": 0.037356
+    },
+    {
+      "nombre": "Presa GDW 12592",
+      "grupo": "existente",
+      "mw": 0,
+      "q": 5.793,
+      "d_dci_largo": 0.035933,
+      "d_dci_dispersion": 0.021174
+    },
+    {
+      "nombre": "CH POTRERO",
+      "grupo": "definitiva",
+      "mw": 19.9,
+      "q": 39.806,
+      "d_dci_largo": 0.035556,
+      "d_dci_dispersion": 0.131706
+    },
+    {
+      "nombre": "CH KARPA",
+      "grupo": "definitiva",
+      "mw": 20,
+      "q": 165.94,
+      "d_dci_largo": 0.014264,
+      "d_dci_dispersion": 0.054225
+    },
+    {
+      "nombre": "CH SANTA LORENZA I",
+      "grupo": "definitiva",
+      "mw": 18.43,
+      "q": 39.534,
+      "d_dci_largo": 0.006747,
+      "d_dci_dispersion": 0.039101
+    },
+    {
+      "nombre": "Pias I / CH PIAS 1",
+      "grupo": "existente",
+      "mw": 12.6,
+      "q": 11.103,
+      "d_dci_largo": 0.005091,
+      "d_dci_dispersion": 0.023697
+    },
+    {
+      "nombre": "C.H. SAN JUAN (GORE HUÁNUCO)",
+      "grupo": "definitiva",
+      "mw": 0.88,
+      "q": 66.221,
+      "d_dci_largo": 0.003288,
+      "d_dci_dispersion": 0.019734
+    },
+    {
+      "nombre": "CH HUALLAGA I",
+      "grupo": "definitiva",
+      "mw": 392,
+      "q": 178.712,
+      "d_dci_largo": 0.002614,
+      "d_dci_dispersion": 0.015419
+    },
+    {
+      "nombre": "C.H. CENTAURO I-III (PROYECTO)",
+      "grupo": "definitiva",
+      "mw": 25,
+      "q": 10.325,
+      "d_dci_largo": 0.002214,
+      "d_dci_dispersion": 0.0091
+    },
+    {
+      "nombre": "Presa GDW 40581 / C.H. MARAÑON",
+      "grupo": "existente",
+      "mw": 18.4,
+      "q": 130.104,
+      "d_dci_largo": 0.001436,
+      "d_dci_dispersion": 0.009566
+    },
+    {
+      "nombre": "CH 08 DE AGOSTO",
+      "grupo": "definitiva",
+      "mw": 19,
+      "q": 33.854,
+      "d_dci_largo": 0.000714,
+      "d_dci_dispersion": 0.004734
+    },
+    {
+      "nombre": "Mazar",
+      "grupo": "existente",
+      "mw": 0,
+      "q": 94.808,
+      "d_dci_largo": 0.000694,
+      "d_dci_dispersion": 0.004396
+    },
+    {
+      "nombre": "CH AYANUNGA",
+      "grupo": "definitiva",
+      "mw": 20,
+      "q": 14.357,
+      "d_dci_largo": 0.000092,
+      "d_dci_dispersion": 0.000689
+    },
+    {
+      "nombre": "C.H. HUALLANCA NUEVA",
+      "grupo": "otro",
+      "mw": 4.3,
+      "q": 5.385,
+      "d_dci_largo": 0.000082,
+      "d_dci_dispersion": 0.000576
+    },
+    {
+      "nombre": "CH CALASI (GORE HUANUCO)",
+      "grupo": "definitiva",
+      "mw": 1,
+      "q": 6.672,
+      "d_dci_largo": 0.00007,
+      "d_dci_dispersion": 0.000515
+    }
+  ],
+  "proyecto_solo": [
+    {
+      "nombre": "CH VERACRUZ",
+      "grupo": "definitiva",
+      "mw": 730,
+      "q": 729.6,
+      "perdida_dci_largo": 8.278592,
+      "perdida_dci_dispersion": 0.334278
+    },
+    {
+      "nombre": "CH CHADÍN 2",
+      "grupo": "definitiva",
+      "mw": 600,
+      "q": 649.389,
+      "perdida_dci_largo": 7.121448,
+      "perdida_dci_dispersion": 0.255222
+    },
+    {
+      "nombre": "CH ALTO BIAVO 302 MW",
+      "grupo": "definitiva",
+      "mw": 302,
+      "q": 252.322,
+      "perdida_dci_largo": 2.240445,
+      "perdida_dci_dispersion": 0.174624
+    },
+    {
+      "nombre": "CH TINGO I, II Y III",
+      "grupo": "definitiva",
+      "mw": 406,
+      "q": 114.356,
+      "perdida_dci_largo": 1.437997,
+      "perdida_dci_dispersion": 0.114303
+    },
+    {
+      "nombre": "C.H. BELO HORIZONTE",
+      "grupo": "definitiva",
+      "mw": 389.2,
+      "q": 122.36,
+      "perdida_dci_largo": 0.975384,
+      "perdida_dci_dispersion": 0.054955
+    },
+    {
+      "nombre": "CH POTRERO",
+      "grupo": "definitiva",
+      "mw": 19.9,
+      "q": 39.806,
+      "perdida_dci_largo": 0.808576,
+      "perdida_dci_dispersion": 0.043233
+    },
+    {
+      "nombre": "CH KARPA",
+      "grupo": "definitiva",
+      "mw": 20,
+      "q": 165.94,
+      "perdida_dci_largo": 0.355643,
+      "perdida_dci_dispersion": 0.011837
+    },
+    {
+      "nombre": "CH 08 DE AGOSTO",
+      "grupo": "definitiva",
+      "mw": 19,
+      "q": 33.854,
+      "perdida_dci_largo": 0.230975,
+      "perdida_dci_dispersion": 0.013137
+    },
+    {
+      "nombre": "C.H. NARANJOS II",
+      "grupo": "definitiva",
+      "mw": 6.4,
+      "q": 9.933,
+      "perdida_dci_largo": 0.162843,
+      "perdida_dci_dispersion": 0.01121
+    },
+    {
+      "nombre": "CH AYANUNGA",
+      "grupo": "definitiva",
+      "mw": 20,
+      "q": 14.357,
+      "perdida_dci_largo": 0.096242,
+      "perdida_dci_dispersion": 0.005462
+    },
+    {
+      "nombre": "C.H. CENTAURO I-III (PROYECTO)",
+      "grupo": "definitiva",
+      "mw": 25,
+      "q": 10.325,
+      "perdida_dci_largo": 0.050571,
+      "perdida_dci_dispersion": 0.001939
+    },
+    {
+      "nombre": "C.H. GERA",
+      "grupo": "otro",
+      "mw": 6.38,
+      "q": 6.452,
+      "perdida_dci_largo": 0.040491,
+      "perdida_dci_dispersion": 0.00384
+    },
+    {
+      "nombre": "CH CALASI (GORE HUANUCO)",
+      "grupo": "definitiva",
+      "mw": 1,
+      "q": 6.672,
+      "perdida_dci_largo": 0.030515,
+      "perdida_dci_dispersion": 0.001009
+    },
+    {
+      "nombre": "CH SANTA LORENZA I",
+      "grupo": "definitiva",
+      "mw": 18.43,
+      "q": 39.534,
+      "perdida_dci_largo": 0.005728,
+      "perdida_dci_dispersion": 0.004109
+    },
+    {
+      "nombre": "C.H. SAN JUAN (GORE HUÁNUCO)",
+      "grupo": "definitiva",
+      "mw": 0.88,
+      "q": 66.221,
+      "perdida_dci_largo": 0.002641,
+      "perdida_dci_dispersion": 0.001977
+    },
+    {
+      "nombre": "CH HUALLAGA I",
+      "grupo": "definitiva",
+      "mw": 392,
+      "q": 178.712,
+      "perdida_dci_largo": 0.002505,
+      "perdida_dci_dispersion": 0.001797
+    },
+    {
+      "nombre": "C.H. HUALLANCA NUEVA",
+      "grupo": "otro",
+      "mw": 4.3,
+      "q": 5.385,
+      "perdida_dci_largo": 0.000141,
+      "perdida_dci_dispersion": 0.000107
+    }
+  ],
+  "riverconn": "0.3.31"
+}

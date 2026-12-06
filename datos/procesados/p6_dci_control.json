@@ -1,0 +1,73 @@
+{
+ "salida_maranon_goid": 6105731,
+ "salida_huallaga_goid": 6142543,
+ "tramos_red_maranon": 54911,
+ "barreras": {
+  "E1 · presas existentes (GDW)": 11,
+  "E2 · existentes + concesiones definitivas": 29,
+  "E3 · existentes + todos los derechos": 33
+ },
+ "derechos_en_red": 25,
+ "resultados": [
+  {
+   "cuenca": "Marañón",
+   "escenario": "E1 · presas existentes (GDW)",
+   "barreras_en_red": 11,
+   "segmentos": 12,
+   "largo_red_km": 137564.73,
+   "dci_potamodromo": 87.98,
+   "dci_diadromo": 93.75,
+   "segmento_mayor_pct": 93.75
+  },
+  {
+   "cuenca": "Marañón",
+   "escenario": "E2 · existentes + concesiones definitivas",
+   "barreras_en_red": 29,
+   "segmentos": 30,
+   "largo_red_km": 137564.74,
+   "dci_potamodromo": 72.17,
+   "dci_diadromo": 84.79,
+   "segmento_mayor_pct": 84.79
+  },
+  {
+   "cuenca": "Marañón",
+   "escenario": "E3 · existentes + todos los derechos",
+   "barreras_en_red": 33,
+   "segmentos": 34,
+   "largo_red_km": 137564.74,
+   "dci_potamodromo": 72.02,
+   "dci_diadromo": 84.7,
+   "segmento_mayor_pct": 84.7
+  },
+  {
+   "cuenca": "Huallaga",
+   "escenario": "E1 · presas existentes (GDW)",
+   "barreras_en_red": 1,
+   "segmentos": 2,
+   "largo_red_km": 33232.16,
+   "dci_potamodromo": 86.83,
+   "dci_diadromo": 92.91,
+   "segmento_mayor_pct": 92.91
+  },
+  {
+   "cuenca": "Huallaga",
+   "escenario": "E2 · existentes + concesiones definitivas",
+   "barreras_en_red": 8,
+   "segmentos": 9,
+   "largo_red_km": 33232.16,
+   "dci_potamodromo": 71.87,
+   "dci_diadromo": 84.4,
+   "segmento_mayor_pct": 84.4
+  },
+  {
+   "cuenca": "Huallaga",
+   "escenario": "E3 · existentes + todos los derechos",
+   "barreras_en_red": 9,
+   "segmentos": 10,
+   "largo_red_km": 33232.16,
+   "dci_potamodromo": 71.57,
+   "dci_diadromo": 84.22,
+   "segmento_mayor_pct": 84.22
+  }
+ ]
+}
